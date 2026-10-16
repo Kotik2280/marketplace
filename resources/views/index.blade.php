@@ -6,6 +6,26 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Hello, world!</h1>
+    <h1>Список товаров</h1>
+
+    <a href="{{ route('createProduct') }}">Добавить товар</a>
+
+    
+    @foreach ($products as $product)
+        <hr>
+        <div>
+            Название: {{ $product->name }} <br>
+            Описание: {{ $product->description }} <br>
+            Цена: {{ $product->price }} <br>
+            <form action="{{ route('deleteProduct') }}" method="post">
+                <input type="hidden" name="id" value="{{ $product->id }}">
+                <input type="submit" value="Удалить">
+            </form>
+        </div>
+        <hr>
+    @endforeach
+    
+    
+
 </body>
 </html>

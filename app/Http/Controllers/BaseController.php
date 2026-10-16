@@ -3,10 +3,40 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Product;
 
 class BaseController extends Controller
 {
     function index() {
-        return view("index");
+        $products = Product::all();
+
+        return view("index", ["products" => $products]);
+    }
+
+    function createProduct() {
+        return view("createProduct");
+    }
+
+    function createProductPost(Request $request) {
+        $name = $request->input("name");
+        $description = $request->input("description");
+        $price = $request->input("price");
+
+        Product::create([
+            "name" => $name, 
+            "description" => $description, 
+            "price" => $price
+        ]);
+
+        return redirect()->route("main");
+    }
+
+    function deleteProduct(Request $request) {
+        $deleteId = $request->input("id");
+        $product = Product::find($deleteId);
+
+        $product->delete();
+
+        return redirect()->route("main");
     }
 }
