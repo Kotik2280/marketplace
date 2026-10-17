@@ -8,8 +8,13 @@
 <body>
     <h1>Список товаров</h1>
 
+    <p>Пользователь: {{ $user->name }}</p>
+
     <a href="{{ route('createProduct') }}">Добавить товар</a>
 
+    <form action="{{ route('logout') }}" method="post">
+        <input type="submit" value="Выйти">
+    </form>
     
     @foreach ($products as $product)
         <hr>

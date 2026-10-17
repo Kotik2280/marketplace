@@ -4,13 +4,15 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use Illuminate\Support\Facades\Auth;
 
-class BaseController extends Controller
+class ProductController extends Controller
 {
     function index() {
+        $user = Auth::user();
         $products = Product::all();
 
-        return view("index", ["products" => $products]);
+        return view("index", ["products" => $products, "user" => $user]);
     }
 
     function createProduct() {
