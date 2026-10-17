@@ -23,6 +23,8 @@
             Описание: {{ $product->description }} <br>
             Цена: {{ $product->price }} <br>
 
+            Продавец: {{ $product->user->name }} <br>
+
             <a href="{{ route('showProduct', ['id' => $product->id]) }}">Открыть</a>
         </div>
         <hr>

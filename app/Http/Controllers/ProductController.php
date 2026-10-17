@@ -23,11 +23,13 @@ class ProductController extends Controller
         $name = $request->input("name");
         $description = $request->input("description");
         $price = $request->input("price");
+        $user_id = Auth::user()->id;
 
         Product::create([
             "name" => $name, 
             "description" => $description, 
-            "price" => $price
+            "price" => $price,
+            "user_id" => $user_id
         ]);
 
         return redirect()->route("main");
