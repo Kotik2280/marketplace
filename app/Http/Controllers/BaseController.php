@@ -31,6 +31,12 @@ class BaseController extends Controller
         return redirect()->route("main");
     }
 
+    function showProduct($id) {
+        $product = Product::find($id);
+
+        return view("showProduct", ["product" => $product]);
+    }
+
     function deleteProduct(Request $request) {
         $deleteId = $request->input("id");
         $product = Product::find($deleteId);

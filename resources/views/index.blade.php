@@ -17,6 +17,9 @@
             Название: {{ $product->name }} <br>
             Описание: {{ $product->description }} <br>
             Цена: {{ $product->price }} <br>
+
+            <a href="{{ route('showProduct', ['id' => $product->id]) }}">Открыть</a>
+
             <form action="{{ route('deleteProduct') }}" method="post">
                 <input type="hidden" name="id" value="{{ $product->id }}">
                 <input type="submit" value="Удалить">
