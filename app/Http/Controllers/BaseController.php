@@ -37,6 +37,29 @@ class BaseController extends Controller
         return view("showProduct", ["product" => $product]);
     }
 
+    function editProduct($id) {
+        $product = Product::find($id);
+
+        return view("editProduct", ["product" => $product]);
+    }
+
+    function editProductPost(Request $request) {
+        $id = $request->input("id");
+        $name = $request->input("name");
+        $description = $request->input("description");
+        $price = $request->input("price");
+
+        $product = Product::find($id);
+
+        $product->update([
+            "name" => $name,
+            "description" => $description,
+            "price" => $price
+        ]);
+
+        return redirect()->route("main");
+    }
+
     function deleteProduct(Request $request) {
         $deleteId = $request->input("id");
         $product = Product::find($deleteId);

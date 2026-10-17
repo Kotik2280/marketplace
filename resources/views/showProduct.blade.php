@@ -16,6 +16,19 @@
         Описание: {{ $product->description }}
     </p>
 
-    <a href="{{ route('main') }}">На главную</a>
+    <p>
+        <a href="{{ route('editProduct', ['id' => $product->id]) }}">Редактировать</a>
+    </p>
+    
+    <p>
+        <form action="{{ route('deleteProduct') }}" method="post">
+            <input type="hidden" name="id" value="{{ $product->id }}">
+            <input type="submit" value="Удалить">
+        </form>
+    </p>
+
+    <p>
+        <a href="{{ route('main') }}">На главную</a>
+    </p>
 </body>
 </html>
