@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
@@ -71,5 +72,11 @@ class ProductController extends Controller
         $product->delete();
 
         return redirect()->route("main");
+    }
+
+    function profile($id) {
+        $user = User::find($id);
+
+        return view("profile", ["user" => $user]);
     }
 }

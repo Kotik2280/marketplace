@@ -13,15 +13,16 @@ Route::middleware(["auth"])->group(function() {
     Route::post('/editProductPost', [ProductController::class, "editProductPost"])->name("editProductPost");
     Route::post('/createProductPost', [ProductController::class, "createProductPost"])->name("createProductPost");
     Route::post('/deleteProduct', [ProductController::class, "deleteProduct"])->name("deleteProduct");
+
+    Route::get('/profile/{id}', [ProductController::class, "profile"])->name("profile");
+    Route::post('/logout', [AuthController::class, "logout"])->name("logout");
 });
 
+Route::middleware(["guest"])->group(function() {
+    Route::get('/', [AuthController::class, "guest"])->name("guest");
+    Route::get('/register', [AuthController::class, "register"])->name("register");
+    Route::get('/login', [AuthController::class, "login"])->name("login");
 
-
-Route::get('/', [AuthController::class, "guest"])->name("guest");
-Route::get('/register', [AuthController::class, "register"])->name("register");
-Route::get('/login', [AuthController::class, "login"])->name("login");
-
-Route::post('/registerPost', [AuthController::class, "registerPost"])->name("registerPost");
-Route::post('/loginPost', [AuthController::class, "loginPost"])->name("loginPost");
-Route::post('/logout', [AuthController::class, "logout"])->name("logout");
-
+    Route::post('/registerPost', [AuthController::class, "registerPost"])->name("registerPost");
+    Route::post('/loginPost', [AuthController::class, "loginPost"])->name("loginPost");
+});

@@ -10,7 +10,7 @@ class User extends Authenticatable
 {
     protected $fillable = ["name", "password"];
 
-    function product() {
+    function products() {
         return $this->hasMany(Product::class, "user_id");
     }
 }
