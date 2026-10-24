@@ -16,21 +16,25 @@
         <input type="submit" value="Выйти">
     </form>
     
-    @foreach ($products as $product)
-        <hr>
-        <div>
-            Название: {{ $product->name }} <br>
-            Описание: {{ $product->description }} <br>
-            Цена: {{ $product->price }} <br>
+    @if (count($products) > 0)
+        @foreach ($products as $product)
+            <hr>
+            <div>
+                Название: {{ $product->name }} <br>
+                Описание: {{ $product->description }} <br>
+                Цена: {{ $product->price }} <br>
 
-            Продавец: <a href="{{ route('profile', ['id' => $product->user->id]) }}">{{ $product->user->name }}</a> <br>
+                Продавец: <a href="{{ route('profile', ['id' => $product->user->id]) }}">{{ $product->user->name }}</a> <br>
 
-            <a href="{{ route('showProduct', ['id' => $product->id]) }}">Открыть</a>
-        </div>
-        <hr>
-    @endforeach
-    
-    
+                <a href="{{ route('showProduct', ['id' => $product->id]) }}">Открыть</a>
+            </div>
+            <hr>
+        @endforeach
+    @else
+        <p>
+            Товары ещё не добавлены
+        </p>
+    @endif
 
 </body>
 </html>

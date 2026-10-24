@@ -26,5 +26,9 @@
 
         <input type="submit" value="Добавить">
     </form>
+
+    <p>
+        <a href="{{ route('main') }}">На главную</a>
+    </p>
 </body>
 </html>

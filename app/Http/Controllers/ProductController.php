@@ -45,22 +45,32 @@ class ProductController extends Controller
     function editProduct($id) {
         $product = Product::find($id);
 
-        return view("editProduct", ["product" => $product]);
+        if ($product !== null) {
+            if (Auth::user()->can("update", $product)) {
+                return view("editProduct", ["product" => $product]);
+            }
+        }
+
+        return redirect()->route("main");
     }
 
     function editProductPost(Request $request) {
         $id = $request->input("id");
-        $name = $request->input("name");
-        $description = $request->input("description");
-        $price = $request->input("price");
-
         $product = Product::find($id);
 
-        $product->update([
-            "name" => $name,
-            "description" => $description,
-            "price" => $price
-        ]);
+        if ($product !== null) {
+            if (Auth::user()->can("update", $product)) {
+                $name = $request->input("name");
+                $description = $request->input("description");
+                $price = $request->input("price");
+
+                $product->update([
+                    "name" => $name,
+                    "description" => $description,
+                    "price" => $price
+                ]);
+            }
+        }
 
         return redirect()->route("main");
     }
@@ -69,13 +79,21 @@ class ProductController extends Controller
         $deleteId = $request->input("id");
         $product = Product::find($deleteId);
 
-        $product->delete();
+        if ($product !== null) {
+            if (Auth::user()->can("delete", $product)) {
+                $product->delete();
+            }
+        }
 
         return redirect()->route("main");
     }
 
     function profile($id) {
         $user = User::find($id);
+
+        if ($user === null) {
+            redirect()->route("main");
+        }
 
         return view("profile", ["user" => $user]);
     }

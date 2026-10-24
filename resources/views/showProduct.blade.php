@@ -16,16 +16,20 @@
         Описание: {{ $product->description }}
     </p>
 
-    <p>
-        <a href="{{ route('editProduct', ['id' => $product->id]) }}">Редактировать</a>
-    </p>
+    @can("update", $product)
+        <p>
+            <a href="{{ route('editProduct', ['id' => $product->id]) }}">Редактировать</a>
+        </p>
+    @endcan
     
-    <p>
-        <form action="{{ route('deleteProduct') }}" method="post">
-            <input type="hidden" name="id" value="{{ $product->id }}">
-            <input type="submit" value="Удалить">
-        </form>
-    </p>
+    @can("delete", $product)
+        <p>
+            <form action="{{ route('deleteProduct') }}" method="post">
+                <input type="hidden" name="id" value="{{ $product->id }}">
+                <input type="submit" value="Удалить">
+            </form>
+        </p>
+    @endcan
 
     <p>
         <a href="{{ route('main') }}">На главную</a>
