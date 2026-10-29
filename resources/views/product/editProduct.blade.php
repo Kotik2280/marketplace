@@ -30,5 +30,7 @@
             <input type="submit" value="Изменить">
         </p>
     </form>
+
+    <a href="{{ url()->previous() }}">Назад</a>
 </body>
 </html>

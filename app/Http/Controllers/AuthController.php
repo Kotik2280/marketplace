@@ -72,8 +72,6 @@ class AuthController extends Controller
         $credentials = ["name" => $name, "password" => $password];
 
         if (Auth::attempt($credentials)) {
-            Auth::user()->assignRole("admin");
-
             return redirect()->route("adminPanel");
         }
 
@@ -81,10 +79,6 @@ class AuthController extends Controller
     }
 
     function logout() {
-        if (Auth::user()->hasRole("admin")) {
-            Auth::user()->removeRole("admin");
-        }
-
         Auth::logout();
 
         return redirect()->route("guest");

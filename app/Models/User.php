@@ -9,7 +9,6 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    use hasRoles;
     protected $fillable = ["name", "password", "role"];
 
     function products() {
