@@ -9,15 +9,21 @@ use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
+    protected $viewPath = "product/";
+
+    protected function renderView($view, $data = []) {
+        return view($this->viewPath . $view, $data);
+    }
+
     function index() {
         $user = Auth::user();
         $products = Product::all();
 
-        return view("index", ["products" => $products, "user" => $user]);
+        return $this->renderView("index", ["products" => $products, "user" => $user]);
     }
 
     function createProduct() {
-        return view("createProduct");
+        return $this->renderView("createProduct");
     }
 
     function createProductPost(Request $request) {
@@ -39,7 +45,7 @@ class ProductController extends Controller
     function showProduct($id) {
         $product = Product::find($id);
 
-        return view("showProduct", ["product" => $product]);
+        return $this->renderView("showProduct", ["product" => $product]);
     }
 
     function editProduct($id) {
@@ -47,7 +53,7 @@ class ProductController extends Controller
 
         if ($product !== null) {
             if (Auth::user()->can("update", $product)) {
-                return view("editProduct", ["product" => $product]);
+                return $this->renderView("editProduct", ["product" => $product]);
             }
         }
 
@@ -95,6 +101,6 @@ class ProductController extends Controller
             redirect()->route("main");
         }
 
-        return view("profile", ["user" => $user]);
+        return $this->renderView("profile", ["user" => $user]);
     }
 }

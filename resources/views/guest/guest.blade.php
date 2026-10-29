@@ -15,5 +15,10 @@
     <p>
         <a href="{{ route('register') }}">Зарегистрироваться</a>
     </p>
+
+    <p>
+        <a href="{{ route('personalLogin') }}">Войти как персонал</a>
+    </p>
+
 </body>
 </html>
