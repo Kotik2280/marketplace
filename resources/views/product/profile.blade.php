@@ -6,7 +6,11 @@
     <title>Document</title>
 </head>
 <body>
-    <h3>Пользователь: {{ $user->name }}</h3>
+    <h3>Пользователь: {{ $user->name }}
+        @if ($isCurrentUser)
+            (Это вы)
+        @endif
+    </h3>
 
     <p>
         <a href="{{ route('main') }}">Назад</a>

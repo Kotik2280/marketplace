@@ -101,6 +101,8 @@ class ProductController extends Controller
             redirect()->route("main");
         }
 
-        return $this->renderView("profile", ["user" => $user]);
+        $isCurrentUser = Auth::user()->id === $user->id;
+
+        return $this->renderView("profile", ["user" => $user, "isCurrentUser" => $isCurrentUser]);
     }
 }

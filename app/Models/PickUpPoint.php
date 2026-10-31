@@ -11,4 +11,8 @@ class PickUpPoint extends Model
     public function products() {
         return $this->hasMany(Product::class, "pick_up_point_id");
     }
+
+    public function users() {
+        return $this->hasMany(User::class, "pick_up_point_id");
+    }
 }
