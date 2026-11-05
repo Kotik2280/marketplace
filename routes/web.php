@@ -23,6 +23,7 @@ Route::middleware(["auth"])->group(function() {
     Route::post('/deleteProduct', [ProductController::class, "deleteProduct"])->name("deleteProduct");
 
     Route::get('/profile/{id}', [ProductController::class, "profile"])->name("profile");
+    Route::post('/selectPickUpPoint', [ProductController::class, "selectPickUpPoint"])->name("selectPickUpPoint");
     Route::post('/logout', [AuthController::class, "logout"])->name("logout");
 });
 

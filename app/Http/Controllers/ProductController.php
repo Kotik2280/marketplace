@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\User;
+use App\Models\PickUpPoint;
 use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
@@ -94,6 +95,24 @@ class ProductController extends Controller
         return redirect()->route("main");
     }
 
+    function selectPickUpPoint(Request $request) {
+        $pickUpPointId = $request->input("pickUpPoint");
+        $pickUpPoint = PickUpPoint::find($pickUpPointId);
+        $user = Auth::user();
+
+        if ($pickUpPointId === "none") {
+            $user->pick_up_point_id = null;
+        }
+        else {
+            $pickUpPoint = PickUpPoint::find($pickUpPointId);
+            $user->pick_up_point_id = $pickUpPoint->id; 
+        }
+
+        $user->save();
+
+        return back();
+    }
+
     function profile($id) {
         $user = User::find($id);
 
@@ -103,6 +122,10 @@ class ProductController extends Controller
 
         $isCurrentUser = Auth::user()->id === $user->id;
 
-        return $this->renderView("profile", ["user" => $user, "isCurrentUser" => $isCurrentUser]);
+        $pickUpPoints = PickUpPoint::all();
+
+        $selectedPickUpPointId = $user->pickUpPoint?->id;
+
+        return $this->renderView("profile", ["user" => $user, "isCurrentUser" => $isCurrentUser, "pickUpPoints" => $pickUpPoints, "selectedPickUpPointId" => $selectedPickUpPointId]);
     }
 }
