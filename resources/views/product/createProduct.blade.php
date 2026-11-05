@@ -24,6 +24,11 @@
             <input type="text" name="price">
         </p>
 
+        <p>
+            Адрес отправки: <br>
+            <input type="text" name="sending_address">
+        </p>
+
         <input type="submit" value="Добавить">
     </form>
 

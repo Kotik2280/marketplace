@@ -23,6 +23,7 @@
                 Название: {{ $product->name }} <br>
                 Описание: {{ $product->description }} <br>
                 Цена: {{ $product->price }} <br>
+                Адрес отправки: {{ $product->sending_address }} <br>
 
                 Продавец: <a href="{{ route('profile', ['id' => $product->user->id]) }}">{{ $product->user->name }}</a> <br>
 

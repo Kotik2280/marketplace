@@ -32,12 +32,14 @@ class ProductController extends Controller
         $description = $request->input("description");
         $price = $request->input("price");
         $user_id = Auth::user()->id;
+        $sending_address = $request->input("sending_address");
 
         Product::create([
             "name" => $name, 
             "description" => $description, 
             "price" => $price,
-            "user_id" => $user_id
+            "user_id" => $user_id,
+            "sending_address" => $sending_address
         ]);
 
         return redirect()->route("main");
@@ -70,11 +72,13 @@ class ProductController extends Controller
                 $name = $request->input("name");
                 $description = $request->input("description");
                 $price = $request->input("price");
+                $sending_address = $request->input("sending_address");
 
                 $product->update([
                     "name" => $name,
                     "description" => $description,
-                    "price" => $price
+                    "price" => $price,
+                    "sending_address" => $sending_address
                 ]);
             }
         }
@@ -128,4 +132,13 @@ class ProductController extends Controller
 
         return $this->renderView("profile", ["user" => $user, "isCurrentUser" => $isCurrentUser, "pickUpPoints" => $pickUpPoints, "selectedPickUpPointId" => $selectedPickUpPointId]);
     }
+    // function buy($productId, $sellerId) {
+    //     $buyer = Auth::user();
+
+    //     $seller = User::find($sellerId);
+
+    //     $product = Products::find($productId);
+
+    //     $address = 
+    // }
 }

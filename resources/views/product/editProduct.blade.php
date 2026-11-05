@@ -12,18 +12,23 @@
         <input type="hidden" name="id" value="{{ $product->id }}">
         
         <p>
-            Название:
+            Название: <br>
             <input type="text" name="name" value="{{ $product->name }}">
         </p>
 
         <p>
-            Описание:
+            Описание: <br>
             <input type="text" name="description" value="{{ $product->description }}">
         </p>
 
         <p>
-            Цена:
+            Цена: <br>
             <input type="text" name="price" value="{{ $product->price }}">
+        </p>
+
+        <p>
+            Адрес отправки: <br>
+            <input type="text" name="sending_address" value="{{ $product->sending_address }}">
         </p>
 
         <p>
