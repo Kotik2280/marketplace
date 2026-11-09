@@ -6,15 +6,18 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Список товаров</h1>
+    <h2>Список товаров</h2>
 
     <p>Пользователь: <a href="{{ route('profile', ['id' => $user->id]) }}">{{ $user->name }}</a> </p>
 
-    <a href="{{ route('createProduct') }}">Добавить товар</a>
+    <p>
+        <form action="{{ route('logout') }}" method="post">
+            <input type="submit" value="Выйти">
+        </form>
+    </p>
+    
 
-    <form action="{{ route('logout') }}" method="post">
-        <input type="submit" value="Выйти">
-    </form>
+    <a href="{{ route('createProduct') }}">Добавить товар</a>
 
     @if ($errors->any())
         <div>

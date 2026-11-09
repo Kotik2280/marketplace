@@ -12,39 +12,42 @@
         @endif
     </h3>
 
-    <form action="{{ route('selectPickUpPoint') }}" method="post">
-        <h4>Выбор ПВЗ</h4>
-        <select name="pickUpPoint">
-            <option value="none" 
-                @if ($selectedPickUpPointId === null)
-                    selected
-                @endif
-            >Не указано</option>
-            @foreach($pickUpPoints as $pickUpPoint)
-                <option value="{{ $pickUpPoint->id }}"
-                    @if ($selectedPickUpPointId === $pickUpPoint->id)
-                        selected
-                    @endif
-                >{{ $pickUpPoint->address }}</option>
-            @endforeach
-        </select>
-
-        <input type="submit" value="Выбрать">
-    </form>
-
     <p>
         <a href="{{ route('main') }}">Назад</a>
     </p>
 
-    <h4>Заказы</h4>
+    @if ($isCurrentUser)
+        <form action="{{ route('selectPickUpPoint') }}" method="post">
+            <h4>Выбор ПВЗ</h4>
+            <select name="pickUpPoint">
+                <option value="none" 
+                    @if ($selectedPickUpPointId === null)
+                        selected
+                    @endif
+                >Не указано</option>
+                @foreach($pickUpPoints as $pickUpPoint)
+                    <option value="{{ $pickUpPoint->id }}"
+                        @if ($selectedPickUpPointId === $pickUpPoint->id)
+                            selected
+                        @endif
+                    >{{ $pickUpPoint->address }}</option>
+                @endforeach
+            </select>
 
-    @foreach($user->buyOrders as $order)
-        <hr>
-        Статус: {{ $order->status }} <br>
-        Название: {{ $order->product->name }} <br>
-        Продавец: {{ $order->seller->name }}
-        <hr>
-    @endforeach
+            <input type="submit" value="Выбрать">
+        </form>
+
+        <h4>Заказы</h4>
+
+        @foreach($user->buyOrders as $order)
+            <hr>
+            Статус: {{ $order->status }} <br>
+            Название: {{ $order->product->name }} <br>
+            Продавец: {{ $order->seller->name }}
+            <hr>
+        @endforeach
+    @endif
+    
 
     <h4>Товары пользователя</h4>
 
