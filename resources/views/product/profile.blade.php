@@ -36,7 +36,17 @@
         <a href="{{ route('main') }}">Назад</a>
     </p>
 
-    <p>Товары пользователя:</p>
+    <h4>Заказы</h4>
+
+    @foreach($user->buyOrders as $order)
+        <hr>
+        Статус: {{ $order->status }} <br>
+        Название: {{ $order->product->name }} <br>
+        Продавец: {{ $order->seller->name }}
+        <hr>
+    @endforeach
+
+    <h4>Товары пользователя</h4>
 
     @if (count($user->products) > 0)
         @foreach ($user->products as $product)

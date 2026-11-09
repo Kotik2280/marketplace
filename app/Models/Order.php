@@ -12,4 +12,12 @@ class Order extends Model
     function product() {
         return $this->belongsTo(Product::class, "product_id");
     }
+
+    function seller() {
+        return $this->belongsTo(User::class, "from_user_id");
+    }
+
+    function buyer() {
+        return $this->belongsTo(User::class, "to_user_id");
+    }
 }

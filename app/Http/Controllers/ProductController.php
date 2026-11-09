@@ -168,6 +168,10 @@ class ProductController extends Controller
             return redirect()->route("main")->withErrors("Вы не можете купить свой товар.");
         }
         
+        if ($product->order) {
+            return redirect()->route("main")->withErrors("Товар уже куплен.");
+        }
+
         $status = "preparing";
 
         $order = Order::create([
