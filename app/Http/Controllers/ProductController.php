@@ -6,7 +6,10 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\User;
 use App\Models\PickUpPoint;
+use App\Models\Order;
+
 use Illuminate\Support\Facades\Auth;
+
 
 class ProductController extends Controller
 {
@@ -47,8 +50,9 @@ class ProductController extends Controller
 
     function showProduct($id) {
         $product = Product::find($id);
+        $seller = $product->user;
 
-        return $this->renderView("showProduct", ["product" => $product]);
+        return $this->renderView("showProduct", ["product" => $product, "seller" => $seller]);
     }
 
     function editProduct($id) {
@@ -132,13 +136,50 @@ class ProductController extends Controller
 
         return $this->renderView("profile", ["user" => $user, "isCurrentUser" => $isCurrentUser, "pickUpPoints" => $pickUpPoints, "selectedPickUpPointId" => $selectedPickUpPointId]);
     }
-    // function buy($productId, $sellerId) {
-    //     $buyer = Auth::user();
+    function buyPost(Request $request) {
+        $productId = $request->input("productId");
+        $sellerId = $request->input("sellerId");
 
-    //     $seller = User::find($sellerId);
+        $buyer = Auth::user();
 
-    //     $product = Products::find($productId);
+        $seller = User::find($sellerId);
 
-    //     $address = 
-    // }
+        $product = Product::find($productId);
+
+        $pickUpPoint = $buyer->pickUpPoint;
+
+        if ($buyer === null) {
+            return redirect()->route("main")->withErrors("Покупатель не найден.");
+        }
+
+        if ($seller === null) {
+            return redirect()->route("main")->withErrors("Продавец не найден.");
+        }
+
+        if ($product === null) {
+            return redirect()->route("main")->withErrors("Продукт не найден.");
+        }
+
+        if ($pickUpPoint === null) {
+            return redirect()->route("main")->withErrors("Пункт выдачи не найден.");
+        }
+
+        if ($buyer->cannot("buy", $product)) {
+            return redirect()->route("main")->withErrors("Вы не можете купить свой товар.");
+        }
+        
+        $status = "preparing";
+
+        
+
+        $order = Order::create([
+            "from_user_id" => $seller->id,
+            "to_user_id" => $buyer->id,
+            "product_id" => $productId,
+            "pick_up_point_id" => $pickUpPoint?->id,
+            "status" => $status
+        ]);
+
+        return redirect()->route("main");
+    }
 }

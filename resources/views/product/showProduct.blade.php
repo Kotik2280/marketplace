@@ -7,6 +7,10 @@
 </head>
 <body>
     <h3>Товар: {{ $product->name }}</h3>
+
+    <p>
+        Продавец: <a href="{{ route('profile', ['id' => $seller->id]) }}">{{ $seller->name }}</a> 
+    </p>
     
     <p>
         Цена: {{ $product->price }}
@@ -14,6 +18,21 @@
 
     <p>
         Описание: {{ $product->description }}
+    </p>
+
+    <p>
+        @if ($product->order)
+            [Продан]
+        @else
+            @can("buy", $product)
+                <form action="{{ route('buyPost') }}" method="post">
+                    <input type="hidden" name="productId" value="{{ $product->id }}">
+                    <input type="hidden" name="sellerId" value="{{ $seller->id }}">
+
+                    <input type="submit" value="Купить">
+                </form>
+            @endcan
+        @endif
     </p>
 
     @can("update", $product)

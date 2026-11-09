@@ -49,6 +49,10 @@ class ProductPolicy
         return $user->id === $product->user_id;
     }
 
+    public function buy(User $user, Product $product) {
+        return $user->id !== $product->user_id;
+    }
+
     /**
      * Determine whether the user can restore the model.
      */

@@ -47,7 +47,6 @@ class PickUpPointPolicy
     {
         return $user->role === "admin";
     }
-
     /**
      * Determine whether the user can restore the model.
      */

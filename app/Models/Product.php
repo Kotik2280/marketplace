@@ -16,4 +16,8 @@ class Product extends Model
     function pickUpPoint() {
         return $this->belongsTo(PickUpPoint::class, "pick_up_point_id");
     }
+
+    function order() {
+        return $this->hasOne(Order::class, "product_id");
+    }
 }

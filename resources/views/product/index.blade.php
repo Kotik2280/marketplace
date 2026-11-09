@@ -8,18 +8,36 @@
 <body>
     <h1>Список товаров</h1>
 
-    <p>Пользователь: {{ $user->name }}</p>
+    <p>Пользователь: <a href="{{ route('profile', ['id' => $user->id]) }}">{{ $user->name }}</a> </p>
 
     <a href="{{ route('createProduct') }}">Добавить товар</a>
 
     <form action="{{ route('logout') }}" method="post">
         <input type="submit" value="Выйти">
     </form>
+
+    @if ($errors->any())
+        <div>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     
     @if (count($products) > 0)
         @foreach ($products as $product)
             <hr>
             <div>
+                @if ($product->order)
+                    [Продан]
+                @else
+                    [На продажу]
+                @endif
+                <br>
+                <br>
+
                 Название: {{ $product->name }} <br>
                 Описание: {{ $product->description }} <br>
                 Цена: {{ $product->price }} <br>

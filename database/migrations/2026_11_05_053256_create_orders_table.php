@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId("from_user_id")->nullable()->constrained("users")->onDelete("set null");
             $table->foreignId("to_user_id")->nullable()->constrained("users")->onDelete("set null");
-            $table->string("fromAddress");
+            $table->foreignId("product_id")->nullable()->constrained("products")->onDelete("set null");
             $table->foreignId("pick_up_point_id")->nullable()->constrained("pick_up_points")->onDelete("set null");
-            $table->string("status");
+            $table->string("status")->default();
             $table->timestamps();
         });
     }
