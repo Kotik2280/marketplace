@@ -170,8 +170,6 @@ class ProductController extends Controller
         
         $status = "preparing";
 
-        
-
         $order = Order::create([
             "from_user_id" => $seller->id,
             "to_user_id" => $buyer->id,
