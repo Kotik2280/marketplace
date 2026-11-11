@@ -7,6 +7,10 @@ use App\Http\Controllers\AdminController;
 
 Route::middleware(["auth"])->group(function() {
     Route::get('/adminPanel', [AdminController::class, "adminPanel"])->name("adminPanel");
+    Route::get('/addAssistant', [AdminController::class, "addAssistant"])->name("addAssistant");
+
+    Route::post('/addAssistantPost', [AdminController::class, "addAssistantPost"])->name("addAssistantPost");
+    Route::post('/deleteAssistantPost', [AdminController::class, "deleteAssistantPost"])->name("deleteAssistantPost");
 
     Route::get('/addPickUpPoint', [AdminController::class, "addPickUpPoint"])->name("addPickUpPoint");
     Route::get('/editPickUpPoint', [AdminController::class, "editPickUpPoint"])->name("editPickUpPoint");

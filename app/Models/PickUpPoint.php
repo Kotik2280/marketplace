@@ -15,4 +15,8 @@ class PickUpPoint extends Model
     public function users() {
         return $this->hasMany(User::class, "pick_up_point_id");
     }
+
+    public function assistant() {
+        return $this->hasOne(Assistant::class, "pick_up_point_id");
+    }
 }

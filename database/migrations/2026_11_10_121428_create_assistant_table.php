@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->string("sending_address")->nullable();
+        Schema::create('assistants', function (Blueprint $table) {
+            $table->id();
+            $table->string("name");
+            $table->string("password");
+            $table->foreignId("pick_up_point_id")->constrained("pick_up_points");
+            $table->timestamps();
         });
     }
 
@@ -21,8 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->dropColumn("sending_address");
-        });
+        Schema::dropIfExists('assistants');
     }
 };

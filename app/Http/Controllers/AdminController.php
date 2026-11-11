@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use App\Models\PickUpPoint;
+use App\Models\Assistant;
 use Illuminate\Support\Facades\Auth;
 
 
@@ -26,6 +27,36 @@ class AdminController extends Controller
         $pickUpPoints = PickUpPoint::all();
 
         return $this->renderView("adminPanel", ["pickUpPoints" => $pickUpPoints, "userName" => $userName]);
+    }
+
+    public function addAssistant() {
+        $pickUpPointId = request()->input("pickUpPointId");
+
+        return $this->renderView("addAssistant", ["pickUpPointId" => $pickUpPointId]);
+    }
+
+    public function addAssistantPost(Request $request) {
+        $pickUpPointId = $request->input("pickUpPointId");
+
+        $assistantName = $request->input("name");
+        $assistantPassword = $request->input("password");
+
+        Assistant::create([
+            "name" => $assistantName,
+            "password" => $assistantPassword,
+            "pick_up_point_id" => $pickUpPointId
+        ]);
+
+        return redirect()->route("adminPanel");
+    }
+
+    public function deleteAssistantPost(Request $request) {
+        $assistantId = $request->input("assistantId");
+
+        $assistant = Assistant::find($assistantId);
+        $assistant->delete($assistantId);
+
+        return redirect()->route("adminPanel");
     }
 
     public function addPickUpPoint() {
@@ -83,7 +114,10 @@ class AdminController extends Controller
         $id = $request->input("id");
         $pickUpPoint = PickUpPoint::find($id);
 
+        $assistant = $pickUpPoint->assistant;
+
         if (Auth::user()->can("delete", $pickUpPoint)) {
+            $assistant->delete();
             $pickUpPoint->delete();
             return redirect()->route("adminPanel");
         }

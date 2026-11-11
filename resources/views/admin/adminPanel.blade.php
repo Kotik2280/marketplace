@@ -18,12 +18,27 @@
 
     @foreach($pickUpPoints as $pickUpPoint)
         <hr>
-            Адрес: {{ $pickUpPoint->address }} <br>
+            Адрес: {{ $pickUpPoint->address }}
             <a href="{{ route('editPickUpPoint', ['id' => $pickUpPoint->id]) }}">Изменить</a>
             <form action="{{ route('deletePickUpPointPost') }}" method="post">
                 <input type="hidden" name="id" value="{{ $pickUpPoint->id }}">
                 <input type="submit" value="Удалить">
             </form>
+
+            Сотрудник: 
+            @if ($pickUpPoint->assistant)
+                {{ $pickUpPoint->assistant->name }} 
+                <span>
+                    <form action="{{ route('deleteAssistantPost') }}" method="post">
+                        <input type="hidden" name="assistantId" value="{{ $pickUpPoint->assistant->id }}">
+                        <input type="submit" value="Удалить">
+                    </form>
+                </span>               
+            @else
+                Не назначен
+
+                <a href="{{ route('addAssistant', ['pickUpPointId' => $pickUpPoint->id]) }}">Добавить</a>
+            @endif
         <hr>
     @endforeach
 </body>
