@@ -18,11 +18,11 @@ class AdminController extends Controller
     }
 
     public function adminPanel() {
-        if (Gate::denies("admin")) {
-            abort(403, "Недостаточно полномочий для доступа к этой странице.");
-        }
+        // if (Gate::denies("admin")) {
+        //     abort(403, "Недостаточно полномочий для доступа к этой странице.");
+        // }
 
-        $userName = Auth::user()->name;
+        $userName = Auth::user("admin")->name;
 
         $pickUpPoints = PickUpPoint::all();
 

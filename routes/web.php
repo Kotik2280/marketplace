@@ -5,7 +5,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 
-Route::middleware(["auth"])->group(function() {
+Route::middleware(["auth:admin"])->group(function() {
     Route::get('/adminPanel', [AdminController::class, "adminPanel"])->name("adminPanel");
     Route::get('/addAssistant', [AdminController::class, "addAssistant"])->name("addAssistant");
 
@@ -18,7 +18,9 @@ Route::middleware(["auth"])->group(function() {
     Route::post('/addPickUpPointPost', [AdminController::class, "addPickUpPointPost"])->name("addPickUpPointPost");
     Route::post('/editPickUpPointPost', [AdminController::class, "editPickUpPointPost"])->name("editPickUpPointPost");
     Route::post('/deletePickUpPointPost', [AdminController::class, "deletePickUpPointPost"])->name("deletePickUpPointPost");
+});
 
+Route::middleware(["auth"])->group(function() {
     Route::post('/buyPost', [ProductController::class, "buyPost"])->name("buyPost");
 
     Route::get('/general', [ProductController::class, "index"])->name("main");
@@ -42,6 +44,6 @@ Route::middleware(["guest"])->group(function() {
 
     Route::post('/registerPost', [AuthController::class, "registerPost"])->name("registerPost");
     Route::post('/loginPost', [AuthController::class, "loginPost"])->name("loginPost");
-    Route::get('/personalLogin', [AuthController::class, "loginAdmin"])->name("personalLogin");
-    Route::post('/personalLoginPost', [AuthController::class, "loginAdminPost"])->name("loginAdminPost");
+    Route::get('/personalLogin', [AuthController::class, "loginPersonal"])->name("personalLogin");
+    Route::post('/personalLoginPost', [AuthController::class, "loginPersonalPost"])->name("loginPersonalPost");
 });

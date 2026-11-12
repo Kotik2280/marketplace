@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="{{ route('loginAdminPost') }}" method="post">
+    <form action="{{ route('loginPersonalPost') }}" method="post">
         <h3>Авторизация персонала</h3>
 
         <p>
@@ -17,6 +17,16 @@
         <p>
             Пароль: <br>
             <input type="text" name="password">
+        </p>
+
+        <p>
+            <select name="role">
+                <option value="none">Не указано</option>
+                <option value="admin">Администратор</option>
+                <option value="assistant">Сотрудник ПВЗ</option>
+                <option value="deliverer">Доставщик</option>
+                <option value="moder">Модератор</option>
+            </select>
         </p>
 
         <p>
