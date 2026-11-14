@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Gate;
 use App\Models\PickUpPoint;
 use App\Models\Assistant;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 
 class AdminController extends Controller
@@ -43,7 +44,7 @@ class AdminController extends Controller
 
         Assistant::create([
             "name" => $assistantName,
-            "password" => $assistantPassword,
+            "password" => Hash::make($assistantPassword),
             "pick_up_point_id" => $pickUpPointId
         ]);
 

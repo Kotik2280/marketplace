@@ -77,7 +77,7 @@ return [
             'model' => env('AUTH_MODEL', User::class),
         ],
 
-        'assistants ' => [
+        'assistants' => [
             'driver' => 'eloquent',
             'model' => App\Models\Assistant::class,
         ],

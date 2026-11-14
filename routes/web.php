@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AssistantController;
 
 Route::middleware(["auth:admin"])->group(function() {
     Route::get('/adminPanel', [AdminController::class, "adminPanel"])->name("adminPanel");
@@ -18,6 +19,10 @@ Route::middleware(["auth:admin"])->group(function() {
     Route::post('/addPickUpPointPost', [AdminController::class, "addPickUpPointPost"])->name("addPickUpPointPost");
     Route::post('/editPickUpPointPost', [AdminController::class, "editPickUpPointPost"])->name("editPickUpPointPost");
     Route::post('/deletePickUpPointPost', [AdminController::class, "deletePickUpPointPost"])->name("deletePickUpPointPost");
+});
+
+Route::middleware(["auth:assistant"])->group(function() {
+    Route::get('/assistantPanel', [AssistantController::class, "assistantPanel"])->name("assistantPanel");
 });
 
 Route::middleware(["auth"])->group(function() {

@@ -8,20 +8,22 @@
 <body>
     <h3>Панель сотрудника ПВЗ</h3>
 
-    <form action="{{ route('logout') }}">
+    <p>Пункт: {{ $assistant->pickUpPoint->name }}</p>
+
+    <form action="{{ route('logout') }}" method="post">
         <input type="submit" value="Выйти">
     </form>
 
-    @foreach(orders as order)
+    @foreach($assistant->orders as $order)
         <hr>
         Название: <br>
-        {{ order->product->name }} <br>
+        {{ $order->product->name }} <br>
         Цена: <br>
-        {{ order->product->price}} <br>
+        {{ $order->product->price}} <br>
         Продавец: <br>
-        {{ order->seller->name }} <br>
+        {{ $order->seller->name }} <br>
         Покупатель: <br>
-        {{ order->buyer->name }}
+        {{ $order->buyer->name }}
         <hr>
     @endforeach
 </body>
