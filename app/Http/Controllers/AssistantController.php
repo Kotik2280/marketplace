@@ -16,5 +16,5 @@ class AssistantController extends Controller
         $assistant = $request->user("assistant");
 
         return $this->renderView("assistantPanel", ["assistant" => $assistant]);
-    }    
+    }
 }

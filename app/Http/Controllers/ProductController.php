@@ -130,11 +130,16 @@ class ProductController extends Controller
 
         $isCurrentUser = Auth::user()->id === $user->id;
 
-        $pickUpPoints = PickUpPoint::all();
+        if ($isCurrentUser) {
+            $pickUpPoints = PickUpPoint::all();
 
-        $selectedPickUpPointId = $user->pickUpPoint?->id;
+            $selectedPickUpPointId = $user->pickUpPoint?->id;
 
-        return $this->renderView("profile", ["user" => $user, "isCurrentUser" => $isCurrentUser, "pickUpPoints" => $pickUpPoints, "selectedPickUpPointId" => $selectedPickUpPointId]);
+            return $this->renderView("selfProfile", ["user" => $user, "isCurrentUser" => $isCurrentUser, "pickUpPoints" => $pickUpPoints, "selectedPickUpPointId" => $selectedPickUpPointId]);
+        }
+        
+
+        return $this->renderView("profile", ["user" => $user]);
     }
     function buyPost(Request $request) {
         $productId = $request->input("productId");
