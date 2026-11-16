@@ -3,7 +3,7 @@
 namespace App\Policies;
 
 use App\Models\PickUpPoint;
-use App\Models\User;
+use App\Models\Admin;
 use Illuminate\Auth\Access\Response;
 
 class PickUpPointPolicy
@@ -27,25 +27,25 @@ class PickUpPointPolicy
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $user): bool
+    public function create(Admin $user): bool
     {
-        return $user->role === "admin";
+        return true;
     }
 
     /**
      * Determine whether the user can update the model.
      */
-    public function update(User $user, PickUpPoint $pickUpPoint): bool
+    public function update(Admin $user, PickUpPoint $pickUpPoint): bool
     {
-        return $user->role === "admin";
+        return true;
     }
 
     /**
      * Determine whether the user can delete the model.
      */
-    public function delete(User $user, PickUpPoint $pickUpPoint): bool
+    public function delete(Admin $user, PickUpPoint $pickUpPoint): bool
     {
-        return $user->role === "admin";
+        return true;
     }
     /**
      * Determine whether the user can restore the model.

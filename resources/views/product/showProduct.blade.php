@@ -22,7 +22,7 @@
 
     <p>
         @if ($product->order)
-            [Продан]
+            [Заказан]
         @else
             @can("buy", $product)
                 <form action="{{ route('buyPost') }}" method="post">
