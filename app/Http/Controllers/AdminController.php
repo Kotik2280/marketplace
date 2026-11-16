@@ -4,8 +4,11 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+
 use App\Models\PickUpPoint;
 use App\Models\Assistant;
+use App\Models\Delivier;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
@@ -27,7 +30,34 @@ class AdminController extends Controller
 
         $pickUpPoints = PickUpPoint::all();
 
-        return $this->renderView("adminPanel", ["pickUpPoints" => $pickUpPoints, "userName" => $userName]);
+        $deliviers = Delivier::all();
+
+        return $this->renderView("adminPanel", ["pickUpPoints" => $pickUpPoints, "deliviers" => $deliviers, "userName" => $userName]);
+    }
+
+    public function addDelivier() {
+        return $this->renderView("addDelivier");
+    }
+
+    public function addDelivierPost(Request $request) {
+        $name = $request->input("name");
+        $password = $request->input("password");
+
+        Delivier::create([
+            "name" => $name, 
+            "password" => Hash::make($password)
+        ]);
+
+        return redirect()->route("adminPanel");
+    }
+
+    public function deleteDelivierPost(Request $request) {
+        $id = $request->input("id");
+
+        $delivier = Delivier::find($id);
+        $delivier->delete();
+
+        return redirect()->route("adminPanel");
     }
 
     public function addAssistant() {

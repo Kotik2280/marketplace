@@ -8,6 +8,10 @@
 <body>
     <h3>Панель сотрудника ПВЗ</h3>
 
+    <p>
+        Пользователь: {{ $assistant->name }}
+    </p>
+
     <p>Пункт: {{ $assistant->pickUpPoint->name }}</p>
 
     <form action="{{ route('logout') }}" method="post">

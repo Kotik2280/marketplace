@@ -5,13 +5,18 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AssistantController;
+use App\Http\Controllers\DelivierController;
 
 Route::middleware(["auth:admin"])->group(function() {
     Route::get('/adminPanel', [AdminController::class, "adminPanel"])->name("adminPanel");
-    Route::get('/addAssistant', [AdminController::class, "addAssistant"])->name("addAssistant");
 
+    Route::get('/addAssistant', [AdminController::class, "addAssistant"])->name("addAssistant");
     Route::post('/addAssistantPost', [AdminController::class, "addAssistantPost"])->name("addAssistantPost");
     Route::post('/deleteAssistantPost', [AdminController::class, "deleteAssistantPost"])->name("deleteAssistantPost");
+
+    Route::get('/addDelivier', [AdminController::class, "addDelivier"])->name("addDelivier");
+    Route::post('/addDelivierPost', [AdminController::class, "addDelivierPost"])->name("addDelivierPost");
+    Route::post('/deleteDelivierPost', [AdminController::class, "deleteDelivierPost"])->name("deleteDelivierPost");
 
     Route::get('/addPickUpPoint', [AdminController::class, "addPickUpPoint"])->name("addPickUpPoint");
     Route::get('/editPickUpPoint', [AdminController::class, "editPickUpPoint"])->name("editPickUpPoint");
@@ -19,6 +24,10 @@ Route::middleware(["auth:admin"])->group(function() {
     Route::post('/addPickUpPointPost', [AdminController::class, "addPickUpPointPost"])->name("addPickUpPointPost");
     Route::post('/editPickUpPointPost', [AdminController::class, "editPickUpPointPost"])->name("editPickUpPointPost");
     Route::post('/deletePickUpPointPost', [AdminController::class, "deletePickUpPointPost"])->name("deletePickUpPointPost");
+});
+
+Route::middleware(["auth:delivier"])->group(function() {
+    Route::get('/delivierPanel', [DelivierController::class, "delivierPanel"])->name("delivierPanel");
 });
 
 Route::middleware(["auth:assistant"])->group(function() {

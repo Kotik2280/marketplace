@@ -48,6 +48,11 @@ return [
             'provider' => 'assistants',
         ],
 
+        'delivier' => [
+            'driver' => 'session',
+            'provider' => 'deliviers',
+        ],
+
         'admin' => [
             'driver' => 'session',
             'provider' => 'admins',
@@ -80,6 +85,11 @@ return [
         'assistants' => [
             'driver' => 'eloquent',
             'model' => App\Models\Assistant::class,
+        ],
+
+        'deliviers' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Delivier::class,
         ],
 
         'admins' => [

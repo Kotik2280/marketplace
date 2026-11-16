@@ -7,7 +7,7 @@ use App\Models\Product;
 
 class Order extends Model
 {
-    protected $fillable = ["from_user_id", "to_user_id", "product_id", "pick_up_point_id", "status"];
+    protected $fillable = ["from_user_id", "to_user_id", "product_id", "delivier_id", "pick_up_point_id", "status"];
 
     function product() {
         return $this->belongsTo(Product::class, "product_id");

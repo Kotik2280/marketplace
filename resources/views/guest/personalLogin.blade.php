@@ -24,7 +24,7 @@
                 <option value="none">Не указано</option>
                 <option value="admin">Администратор</option>
                 <option value="assistant">Сотрудник ПВЗ</option>
-                <option value="deliverer">Доставщик</option>
+                <option value="delivier">Доставщик</option>
                 <option value="moder">Модератор</option>
             </select>
         </p>

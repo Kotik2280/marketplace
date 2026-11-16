@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use App\Models\Admin;
+use App\Models\Delivier;
 use Illuminate\Support\Facades\Hash;
 
 
@@ -77,26 +77,28 @@ class AuthController extends Controller
         switch ($role) {
             case "none":
                 return redirect()->route("personalLogin");
+            
+            case "admin":
+                if (Auth::guard("admin")->attempt($credentials)) {
+                    return redirect()->route("adminPanel");
+                }
+            return redirect()->route("personalLogin");
+
             case "assistant":
                 if (Auth::guard("assistant")->attempt($credentials)) {
                     return redirect()->route("assistantPanel");
                 }
                 return redirect()->route("personalLogin");
-                
-            case "admin":
-                if (Auth::guard("admin")->attempt($credentials)) {
-                    return redirect()->route("adminPanel");
+
+            case "delivier":
+                if (Auth::guard("delivier")->attempt($credentials)) {
+                    return redirect()->route("delivierPanel");
                 }
                 return redirect()->route("personalLogin");
                 
             default:
                 return redirect()->route("personalLogin");
         }
-
-        // if (Auth::attempt($credentials)) {
-        //     return redirect()->route("adminPanel");
-        // }
-
         return back()->withErrors(["Неверное имя или пароль"]);
     }
 
