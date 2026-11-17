@@ -25,6 +25,12 @@
                 Куда: {{ $order->buyer->pickUpPoint->address }} <br>
                 От кого: {{ $order->seller->name }} <br>
                 Кому: {{ $order->buyer->name }} <br>
+
+                <form action="{{ route('acceptOrder') }}" method="post">
+                    <input type="hidden" name="id" value="{{ $order->id }}">
+                    
+                    <input type="submit" value="Принять">
+                </form>
             <hr>
         @endforeach
     @else
@@ -38,9 +44,15 @@
     @if (count($delivier->orders) > 0)
         @foreach($delivier->orders as $order)
             <hr>
-            Адрес отправки: $order->product->sending_address <br>
-            Адрес ПВЗ: $order->buyer->pickUpPoint <br>
-            Название продукта: $order->product->name
+            Адрес отправки: {{ $order->product->sending_address }} <br>
+            Адрес ПВЗ: {{ $order->buyer->pickUpPoint->address }} <br>
+            Название продукта: {{ $order->product->name }}
+
+            <form action="{{ route('returnOrder') }}" method="post">
+                <input type="hidden" name="id" value="{{ $order->id }}">
+
+                <input type="submit" value="Отменить">
+            </form>
             <hr>
         @endforeach
     @else

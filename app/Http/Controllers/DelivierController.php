@@ -21,4 +21,34 @@ class DelivierController extends Controller
 
         return $this->renderView("delivierPanel", ["delivier" => $delivier, "offers" => $offers]);
     }
+
+    public function acceptOrder(Request $request) {
+        $id = $request->input("id");
+
+        $delivier = $request->user("delivier");
+
+        $order = Order::find($id);
+
+        $order->update([
+            "delivier_id" => $delivier->id,
+            "status" => "in transit"
+        ]);
+
+        return redirect()->route("delivierPanel");
+    }
+
+    public function ReturnOrder(Request $request) {
+        $id = $request->input("id");
+
+        $delivier = $request->user("delivier");
+
+        $order = Order::find($id);
+
+        $order->update([
+            "delivier_id" => null,
+            "status" => "wait for delivier"
+        ]);
+
+        return redirect()->route("delivierPanel");
+    }
 }
