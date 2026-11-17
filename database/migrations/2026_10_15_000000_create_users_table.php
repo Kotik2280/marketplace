@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('password');
+            $table->foreignId("pick_up_point_id")->nullable()->constrained("pick_up_points")->onDelete("set null");
             $table->rememberToken();
             $table->timestamps();
         });

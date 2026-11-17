@@ -9,7 +9,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
-    protected $fillable = ["name", "password", "role", "pick_up_point_id"];
+    protected $fillable = ["name", "password", "pick_up_point_id"];
 
     function products() {
         return $this->hasMany(Product::class, "user_id");

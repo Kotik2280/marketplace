@@ -55,6 +55,15 @@
         @foreach ($user->products as $product)
             <hr>
             <div>
+                @if ($product->order)
+                    Статус: {{ $product->order->status }} <br>
+                    Покупатель: {{ $product->order->buyer->name }}
+                @else
+                    [Незаказан] 
+                @endif
+
+                <br>
+
                 Название: {{ $product->name }} <br>
                 Описание: {{ $product->description }} <br>
                 Цена: {{ $product->price }} <br>

@@ -45,6 +45,7 @@ Route::middleware(["auth"])->group(function() {
     Route::post('/editProductPost', [ProductController::class, "editProductPost"])->name("editProductPost");
     Route::post('/createProductPost', [ProductController::class, "createProductPost"])->name("createProductPost");
     Route::post('/deleteProduct', [ProductController::class, "deleteProduct"])->name("deleteProduct");
+    Route::post('/sendProduct', [ProductController::class, "sendProduct"])->name("sendProduct");
 
     Route::get('/profile/{id}', [ProductController::class, "profile"])->name("profile");
     Route::post('/selectPickUpPoint', [ProductController::class, "selectPickUpPoint"])->name("selectPickUpPoint");

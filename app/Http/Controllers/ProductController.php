@@ -121,6 +121,24 @@ class ProductController extends Controller
         return back();
     }
 
+    function sendProduct(Request $request) {
+        $id = $request->input("id");
+
+        $product = Product::find($id);
+
+        if (!$product)
+            return redirect()->route("main")->withErrors(["Продукта не существует"]);
+
+        
+        if (!$product->order)
+            return redirect()->route("main")->withErrors(["Продукт ещё не был заказан"]);
+
+        
+        $product->order->update(["status" => "wait for delivier"]);
+
+        return redirect()->route("main");
+    }
+
     function profile($id) {
         $user = User::find($id);
 

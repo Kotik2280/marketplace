@@ -35,6 +35,16 @@
         @endif
     </p>
 
+    @can("send", $product)
+        <p>
+            <form action="{{ route('sendProduct') }}" method="post">
+                <input type="hidden" name="id" value="{{ $product->id }}">
+
+                <input type="submit" value="Вызвать доставщика">
+            </form>
+        </p>
+    @endCan
+
     @can("update", $product)
         <p>
             <a href="{{ route('editProduct', ['id' => $product->id]) }}">Редактировать</a>

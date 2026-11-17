@@ -15,6 +15,26 @@
     <form action="{{ route('logout') }}" method="post">
         <input type="submit" value="Выйти">
     </form>
+
+    <h4>Запросы доставки</h4>
+    @if (count($offers) > 0)
+        @foreach($offers as $order)
+            <hr>
+                Название: {{ $order->product->name }} <br>
+                Откуда: {{ $order->product->sending_address}} <br>
+                Куда: {{ $order->buyer->pickUpPoint->address }} <br>
+                От кого: {{ $order->seller->name }} <br>
+                Кому: {{ $order->buyer->name }} <br>
+            <hr>
+        @endforeach
+    @else
+        <p>
+            Нет запросов
+        </p>
+    @endif
+
+    <h4>Текущее заказы</h4>
+
     @if (count($delivier->orders) > 0)
         @foreach($delivier->orders as $order)
             <hr>
