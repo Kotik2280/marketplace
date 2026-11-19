@@ -57,7 +57,7 @@
             <div>
                 @if ($product->order)
                     Статус: {{ $product->order->status }} <br>
-                    Покупатель: {{ $product->order->buyer->name }}
+                    Покупатель: <a href="{{ route('profile', ['id' => $product->order->buyer->id]) }}">{{ $product->order->buyer->name }}</a>
                 @else
                     [Незаказан] 
                 @endif
@@ -67,8 +67,6 @@
                 Название: {{ $product->name }} <br>
                 Описание: {{ $product->description }} <br>
                 Цена: {{ $product->price }} <br>
-
-                Продавец: {{ $product->user->name }} <br>
 
                 <a href="{{ route('showProduct', ['id' => $product->id]) }}">Открыть</a>
             </div>

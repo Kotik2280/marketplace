@@ -37,7 +37,7 @@ class DelivierController extends Controller
         return redirect()->route("delivierPanel");
     }
 
-    public function ReturnOrder(Request $request) {
+    public function returnOrder(Request $request) {
         $id = $request->input("id");
 
         $delivier = $request->user("delivier");
@@ -47,6 +47,20 @@ class DelivierController extends Controller
         $order->update([
             "delivier_id" => null,
             "status" => "wait for delivier"
+        ]);
+
+        return redirect()->route("delivierPanel");
+    }
+
+    public function deliveredOrder(Request $request) {
+        $id = $request->input("id");
+
+        $delivier = $request->user("delivier");
+
+        $order = Order::find($id);
+
+        $order->update([
+            "status" => "delivered to pickup"
         ]);
 
         return redirect()->route("delivierPanel");

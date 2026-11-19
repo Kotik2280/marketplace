@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Product;
+use App\Models\Assistant;
 
 class Order extends Model
 {
@@ -19,5 +20,9 @@ class Order extends Model
 
     function buyer() {
         return $this->belongsTo(User::class, "to_user_id");
+    }
+
+    function assistant() {
+        return $this->belongsTo(Assistant::class, "pick_up_point_id", "pick_up_point_id");
     }
 }
