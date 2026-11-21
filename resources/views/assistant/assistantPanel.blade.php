@@ -20,53 +20,58 @@
 
     <h4>Заказанные товары</h4>
 
-    @foreach($assistant->orders as $order)
-        <hr>
-        Статус:
-        {{ $order->status }} <br>
-        Название:
-        {{ $order->product->name }} <br>
-        Цена:
-        {{ $order->product->price}} <br>
-        Продавец:
-        {{ $order->seller->name }} <br>
-        Покупатель:
-        {{ $order->buyer->name }}
+    @if (count($assistant->orders) > 0)
+        @foreach($assistant->orders as $order)
+            <hr>
+            Статус:
+            {{ $order->status }} <br>
+            Название:
+            {{ $order->product->name }} <br>
+            Цена:
+            {{ $order->product->price}} <br>
+            Продавец:
+            {{ $order->seller->name }} <br>
+            Покупатель:
+            {{ $order->buyer->name }}
 
-        @if ($order->status === "ready for pickup")
-            <form action="{{ route('issueOrder') }}" method="post">
-                <input type="hidden" name="id" value="{{ $order->id }}">
+            
+            @if ($order->status === "ready for pickup")
+                <form action="{{ route('issueOrder') }}" method="post">
+                    <input type="hidden" name="id" value="{{ $order->id }}">
 
-                <input class="bolded" type="submit" value="Выдать">
-            </form>
-        @endif
+                    <input class="bolded" type="submit" value="Выдать">
+                </form>
+            @endif
 
-        @if ($order->status !== "ready for pickup")
-            <form action="{{ route('acceptOrder') }}" method="post">
-                <input type="hidden" name="id" value="{{ $order->id }}">
+            @if ($order->status === "rejected" || $order->status === "delivered to pickup")
+                <form action="{{ route('acceptOrder') }}" method="post">
+                    <input type="hidden" name="id" value="{{ $order->id }}">
 
-                <input type="submit" value="Принять">
-            </form>
-        @endif
+                    <input type="submit" value="Принять">
+                </form>
+            @endif
 
-        @if ($order->status !== "rejected")
-            <form action="{{ route('denyOrder') }}" method="post">
-                <input type="hidden" name="id" value="{{ $order->id }}">
+            @if ($order->status === "ready for pickup" || $order->status === "delivered to pickup")
+                <form action="{{ route('denyOrder') }}" method="post">
+                    <input type="hidden" name="id" value="{{ $order->id }}">
 
-                <input type="submit" value="Отклонить">
-            </form>
-        @endif
+                    <input type="submit" value="Отклонить">
+                </form>
+            @endif
 
-        @if ($order->status !== "delivered to pickup")
-            <form action="{{ route('returnDoing') }}" method="post">
-                <input type="hidden" name="id" value="{{ $order->id }}">
+            @if ($order->status === "rejected" || $order->status === "ready for pickup")
+                <form action="{{ route('returnDoing') }}" method="post">
+                    <input type="hidden" name="id" value="{{ $order->id }}">
 
-                <input type="submit" value="Отменить действие">
-            </form>
-        @endif
+                    <input type="submit" value="Отменить действие">
+                </form>
+            @endif
 
-        <hr>
-    @endforeach
+            <hr>
+        @endforeach
+    @else
+        Нет поступлений
+    @endif
 
     <style>
         .bolded {

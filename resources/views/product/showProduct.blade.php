@@ -35,30 +35,34 @@
         @endif
     </p>
 
-    @can("send", $product)
-        <p>
-            <form action="{{ route('sendProduct') }}" method="post">
-                <input type="hidden" name="id" value="{{ $product->id }}">
+    @if (!$product->order)
+        @can("update", $product)
+            <p>
+                <a href="{{ route('editProduct', ['id' => $product->id]) }}">Редактировать</a>
+            </p>
+        @endcan
+        
+        @can("delete", $product)
+            <p>
+                <form action="{{ route('deleteProduct') }}" method="post">
+                    <input type="hidden" name="id" value="{{ $product->id }}">
+                    <input type="submit" value="Удалить">
+                </form>
+            </p>
+        @endcan
+    @else
+        @if ($product->order->status === "preparing")
+            @can("send", $product)
+                <p>
+                    <form action="{{ route('sendProduct') }}" method="post">
+                        <input type="hidden" name="id" value="{{ $product->id }}">
 
-                <input type="submit" value="Вызвать доставщика">
-            </form>
-        </p>
-    @endCan
-
-    @can("update", $product)
-        <p>
-            <a href="{{ route('editProduct', ['id' => $product->id]) }}">Редактировать</a>
-        </p>
-    @endcan
-    
-    @can("delete", $product)
-        <p>
-            <form action="{{ route('deleteProduct') }}" method="post">
-                <input type="hidden" name="id" value="{{ $product->id }}">
-                <input type="submit" value="Удалить">
-            </form>
-        </p>
-    @endcan
+                        <input type="submit" value="Вызвать доставщика">
+                    </form>
+                </p>
+            @endCan
+        @endif
+    @endif
 
     <p>
         <a href="{{ route('main') }}">На главную</a>

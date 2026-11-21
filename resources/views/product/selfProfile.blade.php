@@ -59,7 +59,7 @@
                     Статус: {{ $product->order->status }} <br>
                     Покупатель: <a href="{{ route('profile', ['id' => $product->order->buyer->id]) }}">{{ $product->order->buyer->name }}</a>
                 @else
-                    [Незаказан] 
+                    [Не заказан] 
                 @endif
 
                 <br>

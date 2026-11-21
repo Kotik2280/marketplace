@@ -26,7 +26,7 @@
                 От кого: {{ $order->seller->name }} <br>
                 Кому: {{ $order->buyer->name }} <br>
 
-                <form action="{{ route('acceptOrder') }}" method="post">
+                <form action="{{ route('takeOrder') }}" method="post">
                     <input type="hidden" name="id" value="{{ $order->id }}">
                     
                     <input type="submit" value="Принять">
@@ -47,6 +47,12 @@
             Адрес отправки: {{ $order->product->sending_address }} <br>
             Адрес ПВЗ: {{ $order->buyer->pickUpPoint->address }} <br>
             Название продукта: {{ $order->product->name }}
+
+            <form action="{{ route('deliveredOrder') }}" method="post">
+                <input type="hidden" name="id" value="{{ $order->id }}">
+
+                <input type="submit" value="Доставлен">
+            </form>
 
             <form action="{{ route('returnOrder') }}" method="post">
                 <input type="hidden" name="id" value="{{ $order->id }}">

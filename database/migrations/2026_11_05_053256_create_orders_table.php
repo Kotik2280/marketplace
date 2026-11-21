@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId("product_id")->nullable()->constrained("products")->onDelete("set null");
             $table->foreignId("pick_up_point_id")->nullable()->constrained("pick_up_points")->onDelete("set null");
             $table->foreignId("delivier_id")->nullable()->constrained("deliviers")->onDelete("set null");
-            $table->string("status")->default();
+            $table->string("status")->default("for sale");
             $table->timestamps();
         });
     }

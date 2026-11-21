@@ -22,12 +22,18 @@ class DelivierController extends Controller
         return $this->renderView("delivierPanel", ["delivier" => $delivier, "offers" => $offers]);
     }
 
-    public function acceptOrder(Request $request) {
+    public function takeOrder(Request $request) {
         $id = $request->input("id");
-
         $delivier = $request->user("delivier");
 
         $order = Order::find($id);
+
+        if (!$order) {
+            return redirect()->route("delivierPanel")->withErrors(["Такого заказа не существует"]);
+        }
+        if ($order->status !== "wait for delivier") {
+            return redirect()->route("delivierPanel")->withErrors(["Заказ не ожидает доставщика"]);
+        }
 
         $order->update([
             "delivier_id" => $delivier->id,
@@ -44,6 +50,13 @@ class DelivierController extends Controller
 
         $order = Order::find($id);
 
+        if (!$order) {
+            return redirect()->route("delivierPanel")->withErrors(["Такого заказа не существует"]);
+        }
+        if ($order->status !== "in transit") {
+            return redirect()->route("delivierPanel")->withErrors(["Этот заказ не находится в пути"]);
+        }
+
         $order->update([
             "delivier_id" => null,
             "status" => "wait for delivier"
@@ -59,7 +72,15 @@ class DelivierController extends Controller
 
         $order = Order::find($id);
 
+        if (!$order) {
+            return redirect()->route("delivierPanel")->withErrors(["Такого заказа не существует"]);
+        }
+        if ($order->status !== "in transit") {
+            return redirect()->route("delivierPanel")->withErrors(["Этот заказ не находится в пути"]);
+        }
+
         $order->update([
+            "delivier_id" => null,
             "status" => "delivered to pickup"
         ]);
 

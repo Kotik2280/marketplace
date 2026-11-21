@@ -29,8 +29,9 @@ Route::middleware(["auth:admin"])->group(function() {
 Route::middleware(["auth:delivier"])->group(function() {
     Route::get('/delivierPanel', [DelivierController::class, "delivierPanel"])->name("delivierPanel");
 
-    Route::post('/acceptOrder', [DelivierController::class, "acceptOrder"])->name("acceptOrder");
+    Route::post('/takeOrder', [DelivierController::class, "takeOrder"])->name("takeOrder");
     Route::post('/returnOrder', [DelivierController::class, "returnOrder"])->name("returnOrder");
+    Route::post('/deliveredOrder', [DelivierController::class, "deliveredOrder"])->name("deliveredOrder");
 });
 
 Route::middleware(["auth:assistant"])->group(function() {
