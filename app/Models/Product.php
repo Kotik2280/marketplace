@@ -7,7 +7,7 @@ use App\Models\User;
 
 class Product extends Model
 {
-    protected $fillable = ["name", "description", "price", "user_id", "pick_up_point_id", "sending_address"];
+    protected $fillable = ["name", "description", "price", "user_id", "pick_up_point_id", "sending_address", "image_path"];
 
     function user() {
         return $this->belongsTo(User::class, "user_id");

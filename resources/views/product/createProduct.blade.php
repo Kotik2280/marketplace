@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="{{ route('createProductPost') }}" method="POST">
+    <form action="{{ route('createProductPost') }}" method="POST" enctype="multipart/form-data">
         <h3>Добавить товар</h3>
 
         <p>
@@ -27,6 +27,11 @@
         <p>
             Адрес отправки: <br>
             <input type="text" name="sending_address">
+        </p>
+
+        <p>
+            Фото товара: <br>
+            <input type="file" name="image">
         </p>
 
         <input type="submit" value="Добавить">

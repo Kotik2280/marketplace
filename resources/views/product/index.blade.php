@@ -33,6 +33,8 @@
         @foreach ($products as $product)
             <hr>
             <div>
+                <img src="{{ Storage::url($product->image_path) }}" alt="Изображение отсутствует." width = 100> <br>
+
                 @if ($product->order)
                     [Заказан]
                 @else

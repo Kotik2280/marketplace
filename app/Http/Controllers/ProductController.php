@@ -10,7 +10,6 @@ use App\Models\Order;
 
 use Illuminate\Support\Facades\Auth;
 
-
 class ProductController extends Controller
 {
     protected $viewPath = "product/";
@@ -37,12 +36,19 @@ class ProductController extends Controller
         $user_id = Auth::user()->id;
         $sending_address = $request->input("sending_address");
 
+        $request->validate([
+            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $path = $request->file("image")->store("products", "public");
+
         Product::create([
             "name" => $name, 
             "description" => $description, 
             "price" => $price,
             "user_id" => $user_id,
-            "sending_address" => $sending_address
+            "sending_address" => $sending_address,
+            "image_path" => $path
         ]);
 
         return redirect()->route("main");
@@ -58,34 +64,40 @@ class ProductController extends Controller
     function editProduct($id) {
         $product = Product::find($id);
 
-        if ($product !== null) {
-            if (Auth::user()->can("update", $product)) {
-                return $this->renderView("editProduct", ["product" => $product]);
-            }
+        if ($product === null) {
+            return redirect()->route("main")->withErrors("Этого товара не существует");
         }
 
-        return redirect()->route("main");
+        if (Auth::user()->cannot("update", $product)) {
+            return redirect()->route("main")->withErrors("Вы не можете изменить этот товар");
+        }
+
+        return $this->renderView("editProduct", ["product" => $product]);
     }
 
     function editProductPost(Request $request) {
         $id = $request->input("id");
         $product = Product::find($id);
 
-        if ($product !== null) {
-            if (Auth::user()->can("update", $product)) {
-                $name = $request->input("name");
-                $description = $request->input("description");
-                $price = $request->input("price");
-                $sending_address = $request->input("sending_address");
-
-                $product->update([
-                    "name" => $name,
-                    "description" => $description,
-                    "price" => $price,
-                    "sending_address" => $sending_address
-                ]);
-            }
+        if ($product === null) {
+            return redirect()->route("main")->withErrors("Этого товара не существует");
         }
+
+        if (Auth::user()->cannot("update", $product)) {
+            return redirect()->route("main")->withErrors("Вы не можете изменить этот товар");
+        }
+
+        $name = $request->input("name");
+        $description = $request->input("description");
+        $price = $request->input("price");
+        $sending_address = $request->input("sending_address");
+
+        $product->update([
+            "name" => $name,
+            "description" => $description,
+            "price" => $price,
+            "sending_address" => $sending_address
+        ]);
 
         return redirect()->route("main");
     }
@@ -94,18 +106,22 @@ class ProductController extends Controller
         $deleteId = $request->input("id");
         $product = Product::find($deleteId);
 
-        if ($product !== null) {
-            if (Auth::user()->can("delete", $product)) {
-                $product->delete();
-            }
+        if ($product === null) {
+            return redirect()->route("main")->withErrors("Этого товара не существует");
         }
+
+        if (Auth::user()->cannot("delete", $product)) {
+            return redirect()->route("main")->withErrors("Вы не можете удалить этот товар");
+        }
+
+        $product->delete();
 
         return redirect()->route("main");
     }
 
     function selectPickUpPoint(Request $request) {
         $pickUpPointId = $request->input("pickUpPoint");
-        $pickUpPoint = PickUpPoint::find($pickUpPointId);
+        
         $user = Auth::user();
 
         if ($pickUpPointId === "none") {
