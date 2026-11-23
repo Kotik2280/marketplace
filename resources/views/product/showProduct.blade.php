@@ -8,6 +8,8 @@
 <body>
     <h3>Товар: {{ $product->name }}</h3>
 
+    <img src="{{ Storage::url($product->image_path) }}" alt="Нет изображения." width=200>
+
     <p>
         Продавец: <a href="{{ route('profile', ['id' => $seller->id]) }}">{{ $seller->name }}</a> 
     </p>

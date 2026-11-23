@@ -8,6 +8,8 @@ use App\Models\User;
 use App\Models\PickUpPoint;
 use App\Models\Order;
 
+use Illuminate\Support\Facades\Storage;
+
 use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
@@ -91,13 +93,31 @@ class ProductController extends Controller
         $description = $request->input("description");
         $price = $request->input("price");
         $sending_address = $request->input("sending_address");
+        $image_path = null;
 
-        $product->update([
-            "name" => $name,
-            "description" => $description,
-            "price" => $price,
-            "sending_address" => $sending_address
-        ]);
+        if ($request->file("image")) {
+            $image_path = $request->file("image")->store("products", "public");
+        }
+        
+        if ($image_path) {
+            Storage::disk("public")->delete($product->image_path);
+
+            $product->update([
+                "name" => $name,
+                "description" => $description,
+                "price" => $price,
+                "sending_address" => $sending_address,
+                "image_path" => $image_path
+            ]);
+        }
+        else {
+            $product->update([
+                "name" => $name,
+                "description" => $description,
+                "price" => $price,
+                "sending_address" => $sending_address
+            ]);
+        }
 
         return redirect()->route("main");
     }
@@ -113,6 +133,8 @@ class ProductController extends Controller
         if (Auth::user()->cannot("delete", $product)) {
             return redirect()->route("main")->withErrors("Вы не можете удалить этот товар");
         }
+
+        Storage::disk("public")->delete($product->image_path);
 
         $product->delete();
 

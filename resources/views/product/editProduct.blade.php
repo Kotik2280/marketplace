@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <form action="{{ route('editProductPost') }}" method="post">
+    <form action="{{ route('editProductPost') }}" method="post" enctype="multipart/form-data">
         <h3>Редактирование товара</h3>
         
         <input type="hidden" name="id" value="{{ $product->id }}">
@@ -29,6 +29,13 @@
         <p>
             Адрес отправки: <br>
             <input type="text" name="sending_address" value="{{ $product->sending_address }}">
+        </p>
+
+        <p>
+            Фото товара: <br>
+            <img src="{{ Storage::url($product->image_path) }}" alt="Изображения нет." width="200"> <br>
+
+            <input type="file" name="image">
         </p>
 
         <p>
