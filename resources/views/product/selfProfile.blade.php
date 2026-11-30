@@ -9,10 +9,16 @@
     <h3>Пользователь: {{ $user->name }} (Это вы)</h3>
 
     <p>
+        Баланс: {{ $user->balance }} <br>
+        <a href="{{ route('payment.createForm') }}">Пополнить</a>
+    </p>
+
+    <p>
         <a href="{{ route('main') }}">Назад</a>
     </p>
 
     <form action="{{ route('selectPickUpPoint') }}" method="post">
+        @csrf
         <h4>Выбор ПВЗ</h4>
         <select name="pickUpPoint">
             <option value="none" 
@@ -61,6 +67,10 @@
                 @else
                     [Не заказан] 
                 @endif
+
+                <br>
+
+                <img src="{{ Storage::url($product->image_path) }}" alt="Нет изображения." width=100>
 
                 <br>
 

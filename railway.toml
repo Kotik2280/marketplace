@@ -1,0 +1,3 @@
+[build]
+dockerComposeFile = "compose.yaml"
+dockerComposeService = "laravel.test"

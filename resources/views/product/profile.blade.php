@@ -18,6 +18,19 @@
         @foreach ($user->products as $product)
             <hr>
             <div>
+
+                @if ($product->order)
+                    [Заказан]
+                @else
+                    [Не заказан] 
+                @endif
+
+                <br>
+
+                <img src="{{ Storage::url($product->image_path) }}" alt="Нет изображения." width=100>
+
+                <br>
+
                 Название: {{ $product->name }} <br>
                 Описание: {{ $product->description }} <br>
                 Цена: {{ $product->price }} <br>

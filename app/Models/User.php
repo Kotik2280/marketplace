@@ -7,8 +7,15 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use App\Models\Product;
 use Spatie\Permission\Traits\HasRoles;
 
-class User extends Authenticatable
+use Bavix\Wallet\Interfaces\Wallet;
+use Bavix\Wallet\Interfaces\Customer;
+use Bavix\Wallet\Traits\HasWallet;
+use Bavix\Wallet\Traits\CanPay;
+
+class User extends Authenticatable implements Wallet, Customer
 {
+    use HasWallet, CanPay;
+
     protected $fillable = ["name", "password", "pick_up_point_id"];
 
     function products() {

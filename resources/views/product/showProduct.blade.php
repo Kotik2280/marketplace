@@ -28,6 +28,7 @@
         @else
             @can("buy", $product)
                 <form action="{{ route('buyPost') }}" method="post">
+                    @csrf
                     <input type="hidden" name="productId" value="{{ $product->id }}">
                     <input type="hidden" name="sellerId" value="{{ $seller->id }}">
 
@@ -47,6 +48,7 @@
         @can("delete", $product)
             <p>
                 <form action="{{ route('deleteProduct') }}" method="post">
+                    @csrf
                     <input type="hidden" name="id" value="{{ $product->id }}">
                     <input type="submit" value="Удалить">
                 </form>
@@ -57,6 +59,7 @@
             @can("send", $product)
                 <p>
                     <form action="{{ route('sendProduct') }}" method="post">
+                        @csrf
                         <input type="hidden" name="id" value="{{ $product->id }}">
 
                         <input type="submit" value="Вызвать доставщика">

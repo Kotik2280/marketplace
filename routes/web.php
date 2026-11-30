@@ -6,6 +6,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\DelivierController;
+use App\Http\Controllers\PaymentController;
 
 Route::middleware(["auth:admin"])->group(function() {
     Route::get('/adminPanel', [AdminController::class, "adminPanel"])->name("adminPanel");
@@ -55,6 +56,10 @@ Route::middleware(["auth"])->group(function() {
     Route::post('/createProductPost', [ProductController::class, "createProductPost"])->name("createProductPost");
     Route::post('/deleteProduct', [ProductController::class, "deleteProduct"])->name("deleteProduct");
     Route::post('/sendProduct', [ProductController::class, "sendProduct"])->name("sendProduct");
+
+    Route::get('/payment/createForm', [PaymentController::class, 'createForm'])->name('payment.createForm');
+    Route::post('/payment/create', [PaymentController::class, 'create'])->name('payment.create');
+    Route::post('/payment/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
 
     Route::get('/profile/{id}', [ProductController::class, "profile"])->name("profile");
     Route::post('/selectPickUpPoint', [ProductController::class, "selectPickUpPoint"])->name("selectPickUpPoint");

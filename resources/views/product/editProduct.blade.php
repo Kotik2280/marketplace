@@ -7,6 +7,7 @@
 </head>
 <body>
     <form action="{{ route('editProductPost') }}" method="post" enctype="multipart/form-data">
+        @csrf
         <h3>Редактирование товара</h3>
         
         <input type="hidden" name="id" value="{{ $product->id }}">

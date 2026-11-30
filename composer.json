@@ -9,7 +9,8 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
+        "bavix/laravel-wallet": "^12.1",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0"
     },

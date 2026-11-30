@@ -7,6 +7,7 @@
 </head>
 <body>
     <form action="{{ route('createProductPost') }}" method="POST" enctype="multipart/form-data">
+        @csrf
         <h3>Добавить товар</h3>
 
         <p>

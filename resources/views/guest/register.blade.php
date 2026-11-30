@@ -17,6 +17,7 @@
     @endif
 
     <form action="{{ route('registerPost') }}" method="post">
+        @csrf
         <h3>Регистрация</h3>
 
         <p>

@@ -17,6 +17,7 @@
     @endif
 
     <form action="{{ route('loginPost') }}" method="post">
+        @csrf
         <h3>Авторизация</h3>
 
         <p>
