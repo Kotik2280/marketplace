@@ -20,7 +20,13 @@ class ProductPolicy
     public function send(User $user, Product $product) {
         return $user->id === $product->user_id && $product->order && $product->order->status === "preparing";
     }
+    public function return(User $user, Product $product) {
+        return $user->id === $product->user_id && $product->order && $product->order->status === "rejected";
+    }
     public function buy(User $user, Product $product) {
         return $user->id !== $product->user_id;
+    }
+    public function relist(User $user, Product $product) {
+        return $user->id === $product->user_id && $product->order && $product->order->status === "delivered to seller";
     }
 }

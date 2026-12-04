@@ -4,7 +4,122 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+use App\Models\Product;
+use App\Models\PickUpPoint;
+use App\Models\User;
+
+use Illuminate\Support\Facades\Auth;
+
 class UserController extends Controller
 {
-    
+    protected $viewPath = "product/";
+
+    protected function renderView($view, $data = []) {
+        return view($this->viewPath . $view, $data);
+    }
+
+    function selectPickUpPoint(Request $request) {
+        $pickUpPointId = $request->input("pickUpPoint");
+        
+        $user = Auth::user();
+
+        if ($pickUpPointId === "none") {
+            $user->pick_up_point_id = null;
+        }
+        else {
+            $pickUpPoint = PickUpPoint::find($pickUpPointId);
+            $user->pick_up_point_id = $pickUpPoint->id; 
+        }
+
+        $user->save();
+
+        return back();
+    }
+
+    function sendProduct(Request $request) {
+        $id = $request->input("id");
+
+        $product = Product::find($id);
+
+        if (!$product)
+            return redirect()->route("main")->withErrors(["Продукта не существует"]);
+
+        
+        if (!$product->order)
+            return redirect()->route("main")->withErrors(["Продукт ещё не был заказан"]);
+
+        
+        $product->order->update(["status" => "wait for delivier"]);
+
+        return redirect()->route("main");
+    }
+
+    function returnProduct(Request $request) {
+        $id = $request->input("id");
+
+        $product = Product::find($id);
+
+        if (!$product)
+            return redirect()->route("main")->withErrors(["Продукта не существует"]);
+
+        
+        if (!$product->order)
+            return redirect()->route("main")->withErrors(["Покупатель ещё не отказался от продукта"]);
+
+        
+        $product->order->update(["status" => "wait for delivier return"]);
+
+        return redirect()->route("main");
+    }
+
+    function relistProduct(Request $request) {
+        $id = $request->input("id");
+
+        $product = Product::find($id);
+
+        $user = Auth::user();
+
+        if ($user->cannot("relist", $product)) {
+            return redirect()->route("main")->withErrors(["Вы не можете выставить на продажу этот товар"]);
+        }
+
+        if (!$product)
+            return redirect()->route("main")->withErrors(["Продукта не существует"]);
+        if (!$product->order)
+            return redirect()->route("main")->withErrors(["Продукт уже доступен для покупки"]);
+
+        $buyer = $product->order->buyer;
+
+        if (!$buyer)
+            return redirect()->route("main")->withErrors(["Покупатель не привязан к заказу"]);
+
+        if (!$buyer->refund($product)) {
+            return redirect()->route("main")->withErrors(["Ошибка повторной продажи"]);
+        }
+
+        $product->order->delete();
+
+        return redirect()->route("main");
+    }
+
+    function profile($id) {
+        $user = User::find($id);
+
+        if ($user === null) {
+            redirect()->route("main");
+        }
+
+        $isCurrentUser = Auth::user()->id === $user->id;
+
+        if ($isCurrentUser) {
+            $pickUpPoints = PickUpPoint::all();
+
+            $selectedPickUpPointId = $user->pickUpPoint?->id;
+
+            return $this->renderView("selfProfile", ["user" => $user, "isCurrentUser" => $isCurrentUser, "pickUpPoints" => $pickUpPoints, "selectedPickUpPointId" => $selectedPickUpPointId]);
+        }
+        
+
+        return $this->renderView("profile", ["user" => $user]);
+    }
 }

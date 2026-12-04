@@ -22,10 +22,6 @@ class AdminController extends Controller
     }
 
     public function adminPanel() {
-        // if (Gate::denies("admin")) {
-        //     abort(403, "Недостаточно полномочий для доступа к этой странице.");
-        // }
-
         $userName = Auth::user("admin")->name;
 
         $pickUpPoints = PickUpPoint::all();
@@ -43,6 +39,12 @@ class AdminController extends Controller
         $name = $request->input("name");
         $password = $request->input("password");
 
+        $delivier = Delivier::where(["name" => $name])->exists();
+
+        if ($delivier) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Доставщик с таким именем уже существует"]);
+        }
+
         Delivier::create([
             "name" => $name, 
             "password" => Hash::make($password)
@@ -55,6 +57,11 @@ class AdminController extends Controller
         $id = $request->input("id");
 
         $delivier = Delivier::find($id);
+
+        if (!$delivier) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Доставщик не найден"]);
+        }
+
         $delivier->delete();
 
         return redirect()->route("adminPanel");
@@ -63,13 +70,26 @@ class AdminController extends Controller
     public function addAssistant() {
         $pickUpPointId = request()->input("pickUpPointId");
 
+        if (!PickUpPoint::find($pickUpPointId)) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Пункт выдачи не найден"]);
+        }
+
         return $this->renderView("addAssistant", ["pickUpPointId" => $pickUpPointId]);
     }
 
     public function addAssistantPost(Request $request) {
         $pickUpPointId = $request->input("pickUpPointId");
 
+        if (!PickUpPoint::find($pickUpPointId)) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Пункт выдачи не найден"]);
+        }
+
         $assistantName = $request->input("name");
+
+        if (Assistant::where(["name" => $assistantName])->exists()) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Сотрудник ПВЗ с таким именем уже существует"]);
+        }
+
         $assistantPassword = $request->input("password");
 
         Assistant::create([
@@ -85,31 +105,28 @@ class AdminController extends Controller
         $assistantId = $request->input("assistantId");
 
         $assistant = Assistant::find($assistantId);
+
+        if (!$assistant) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Такого сотрудника ПВЗ не существует"]);
+        }
+
         $assistant->delete($assistantId);
 
         return redirect()->route("adminPanel");
     }
 
     public function addPickUpPoint() {
-        if (Auth::user()->can("create", PickUpPoint::class)) {
-            return $this->renderView("addPickUpPoint");
-        }
-        
-        abort(403, "Недостаточно полномочий для доступа к этой странице.");
+        return $this->renderView("addPickUpPoint");
     }
 
     public function addPickUpPointPost(Request $request) {
-        if (Auth::user()->can("create", PickUpPoint::class)) {
-            $address = $request->input("address");
+        $address = $request->input("address");
 
-            PickUpPoint::create([
-                "address" => $address
-            ]);
+        PickUpPoint::create([
+            "address" => $address
+        ]);
 
-            return redirect()->route("adminPanel");
-        }
-
-        abort(403, "Недостаточно полномочий для доступа к этой странице.");
+        return redirect()->route("adminPanel");
     }
 
     public function editPickUpPoint() {
@@ -117,42 +134,47 @@ class AdminController extends Controller
 
         $pickUpPoint = PickUpPoint::find($id);
 
-        if (Auth::user()->can("update", $pickUpPoint)) {
-            return $this->renderView("editPickUpPoint", ["pickUpPoint" => $pickUpPoint]);
-        }
-
-        abort(403, "Недостаточно полномочий для доступа к этой странице.");
+        return $this->renderView("editPickUpPoint", ["pickUpPoint" => $pickUpPoint]);
     }
 
     public function editPickUpPointPost(Request $request) {
         $id = $request->input("id");
+
         $pickUpPoint = PickUpPoint::find($id);
 
-        if (Auth::user()->can("update", $pickUpPoint)) {
-            $address = $request->input("address");
-
-            $pickUpPoint->update([
-                "address" => $address
-            ]);
-
-            return redirect()->route("adminPanel");
+        if (!PickUpPoint::find($pickUpPointId)) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Пункт выдачи не найден"]);
         }
 
-        abort(403, "Недостаточно полномочий для доступа к этой странице.");
+        $address = $request->input("address");
+
+        $pickUpPoint->update([
+            "address" => $address
+        ]);
+
+        return redirect()->route("adminPanel");
     }
 
     public function deletePickUpPointPost(Request $request) {
         $id = $request->input("id");
         $pickUpPoint = PickUpPoint::find($id);
 
-        $assistant = $pickUpPoint->assistant;
-
-        if (Auth::user()->can("delete", $pickUpPoint)) {
-            $assistant->delete();
-            $pickUpPoint->delete();
-            return redirect()->route("adminPanel");
+        if (!PickUpPoint::find($pickUpPointId)) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Пункт выдачи не найден"]);
         }
 
-        abort(403, "Недостаточно полномочий для доступа к этой странице.");
+        if (!$pickUpPoint) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Пункт выдачи не найден"]);
+        }
+
+        $assistant = $pickUpPoint->assistant;
+
+        if ($assistant) {
+            $assistant->delete();
+        }
+
+        $pickUpPoint->delete();
+
+        return redirect()->route("adminPanel");
     }
 }

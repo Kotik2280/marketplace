@@ -28,7 +28,7 @@
             Название:
             {{ $order->product->name }} <br>
             Цена:
-            {{ $order->product->price}} <br>
+            {{ $order->product->formattedPrice}} <br>
             Продавец:
             {{ $order->seller->name }} <br>
             Покупатель:

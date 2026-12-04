@@ -44,7 +44,6 @@ class PaymentController extends Controller
             ]);
 
         if ($response->failed()) {
-            dd($response->body(), $response->status());
             return back()->with('error', 'Ошибка создания платежа');
         }
 

@@ -8,13 +8,14 @@ use App\Models\Product;
 use Spatie\Permission\Traits\HasRoles;
 
 use Bavix\Wallet\Interfaces\Wallet;
+use Bavix\Wallet\Interfaces\WalletFloat;
 use Bavix\Wallet\Interfaces\Customer;
-use Bavix\Wallet\Traits\HasWallet;
+use Bavix\Wallet\Traits\HasWalletFloat;
 use Bavix\Wallet\Traits\CanPay;
 
-class User extends Authenticatable implements Wallet, Customer
+class User extends Authenticatable implements Wallet, WalletFloat, Customer
 {
-    use HasWallet, CanPay;
+    use HasWalletFloat, CanPay;
 
     protected $fillable = ["name", "password", "pick_up_point_id"];
 

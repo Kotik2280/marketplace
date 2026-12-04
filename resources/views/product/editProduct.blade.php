@@ -24,7 +24,7 @@
 
         <p>
             Цена: <br>
-            <input type="text" name="price" value="{{ $product->price }}">
+            <input type="text" name="price" value="{{ $product->formattedPrice }}">
         </p>
 
         <p>

@@ -39,15 +39,18 @@ class ProductController extends Controller
         $sending_address = $request->input("sending_address");
 
         $request->validate([
-            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:20480'],
+            'price' => ['required', 'numeric']
         ]);
+
+        
 
         $path = $request->file("image")->store("products", "public");
 
         Product::create([
             "name" => $name, 
             "description" => $description, 
-            "price" => $price,
+            "price" => $price * 100,
             "user_id" => $user_id,
             "sending_address" => $sending_address,
             "image_path" => $path
@@ -105,7 +108,7 @@ class ProductController extends Controller
             $product->update([
                 "name" => $name,
                 "description" => $description,
-                "price" => $price,
+                "price" => $price * 100,
                 "sending_address" => $sending_address,
                 "image_path" => $image_path
             ]);
@@ -114,7 +117,7 @@ class ProductController extends Controller
             $product->update([
                 "name" => $name,
                 "description" => $description,
-                "price" => $price,
+                "price" => $price * 100,
                 "sending_address" => $sending_address
             ]);
         }
@@ -141,62 +144,6 @@ class ProductController extends Controller
         return redirect()->route("main");
     }
 
-    function selectPickUpPoint(Request $request) {
-        $pickUpPointId = $request->input("pickUpPoint");
-        
-        $user = Auth::user();
-
-        if ($pickUpPointId === "none") {
-            $user->pick_up_point_id = null;
-        }
-        else {
-            $pickUpPoint = PickUpPoint::find($pickUpPointId);
-            $user->pick_up_point_id = $pickUpPoint->id; 
-        }
-
-        $user->save();
-
-        return back();
-    }
-
-    function sendProduct(Request $request) {
-        $id = $request->input("id");
-
-        $product = Product::find($id);
-
-        if (!$product)
-            return redirect()->route("main")->withErrors(["Продукта не существует"]);
-
-        
-        if (!$product->order)
-            return redirect()->route("main")->withErrors(["Продукт ещё не был заказан"]);
-
-        
-        $product->order->update(["status" => "wait for delivier"]);
-
-        return redirect()->route("main");
-    }
-
-    function profile($id) {
-        $user = User::find($id);
-
-        if ($user === null) {
-            redirect()->route("main");
-        }
-
-        $isCurrentUser = Auth::user()->id === $user->id;
-
-        if ($isCurrentUser) {
-            $pickUpPoints = PickUpPoint::all();
-
-            $selectedPickUpPointId = $user->pickUpPoint?->id;
-
-            return $this->renderView("selfProfile", ["user" => $user, "isCurrentUser" => $isCurrentUser, "pickUpPoints" => $pickUpPoints, "selectedPickUpPointId" => $selectedPickUpPointId]);
-        }
-        
-
-        return $this->renderView("profile", ["user" => $user]);
-    }
     function buyPost(Request $request) {
         $productId = $request->input("productId");
         $sellerId = $request->input("sellerId");
@@ -231,6 +178,12 @@ class ProductController extends Controller
         
         if ($product->order) {
             return redirect()->route("main")->withErrors("Товар уже куплен.");
+        }
+
+        $transfer = $buyer->safePay($product);
+
+        if ($transfer === null) {
+            return back()->withErrors(["Недостаточно средств. Пополните счёт"]);
         }
 
         $status = "preparing";

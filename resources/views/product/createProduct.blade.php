@@ -6,6 +6,16 @@
     <title>Document</title>
 </head>
 <body>
+    @if ($errors->any())
+        <div>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <form action="{{ route('createProductPost') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <h3>Добавить товар</h3>

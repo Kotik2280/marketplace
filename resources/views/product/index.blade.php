@@ -37,7 +37,7 @@
                 <img src="{{ Storage::url($product->image_path) }}" alt="Изображение отсутствует." width = 100> <br>
 
                 @if ($product->order)
-                    [Заказан]
+                    [Забронирован]
                 @else
                     [На продажу]
                 @endif
@@ -46,7 +46,7 @@
 
                 Название: {{ $product->name }} <br>
                 Описание: {{ $product->description }} <br>
-                Цена: {{ $product->price }} <br>
+                Цена: {{ $product->formattedPrice }} <br>
 
                 Продавец: <a href="{{ route('profile', ['id' => $product->user->id]) }}">{{ $product->user->name }}</a> <br>
 

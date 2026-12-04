@@ -9,7 +9,7 @@
     <h3>Пользователь: {{ $user->name }} (Это вы)</h3>
 
     <p>
-        Баланс: {{ $user->balance }} <br>
+        Баланс: {{ $user->balanceFloat }} <br>
         <a href="{{ route('payment.createForm') }}">Пополнить</a>
     </p>
 
@@ -43,9 +43,12 @@
     @if (count($user->buyOrders) > 0)
         @foreach($user->buyOrders as $order)
             <hr>
+            <img src="{{ Storage::url($order->product->image_path) }}" alt="Нет изображения" width=100> <br>
+
             Статус: {{ $order->status }} <br>
             Название: {{ $order->product->name }} <br>
-            Продавец: {{ $order->seller->name }}
+            Продавец: <a href="{{ route('profile', ['id' => $order->seller->id]) }}">{{ $order->seller->name }}</a> <br>
+            <a href="{{ route('showProduct', ['id' => $order->product->id]) }}">Открыть</a>
             <hr>
         @endforeach
     @else
@@ -76,7 +79,7 @@
 
                 Название: {{ $product->name }} <br>
                 Описание: {{ $product->description }} <br>
-                Цена: {{ $product->price }} <br>
+                Цена: {{ $product->formattedPrice }} <br>
 
                 <a href="{{ route('showProduct', ['id' => $product->id]) }}">Открыть</a>
             </div>

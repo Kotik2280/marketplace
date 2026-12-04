@@ -7,6 +7,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\DelivierController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\UserController;
 
 Route::middleware(["auth:admin"])->group(function() {
     Route::get('/adminPanel', [AdminController::class, "adminPanel"])->name("adminPanel");
@@ -30,9 +31,13 @@ Route::middleware(["auth:admin"])->group(function() {
 Route::middleware(["auth:delivier"])->group(function() {
     Route::get('/delivierPanel', [DelivierController::class, "delivierPanel"])->name("delivierPanel");
 
+    Route::post('/cancellOrder', [DelivierController::class, "cancellOrder"])->name("cancellOrder");
+
     Route::post('/takeOrder', [DelivierController::class, "takeOrder"])->name("takeOrder");
-    Route::post('/returnOrder', [DelivierController::class, "returnOrder"])->name("returnOrder");
     Route::post('/deliveredOrder', [DelivierController::class, "deliveredOrder"])->name("deliveredOrder");
+
+    Route::post('/takeReturnOrder', [DelivierController::class, "takeReturnOrder"])->name("takeReturnOrder");
+    Route::post('/deliveredReturnOrder', [DelivierController::class, "deliveredReturnOrder"])->name("deliveredReturnOrder");
 });
 
 Route::middleware(["auth:assistant"])->group(function() {
@@ -55,14 +60,16 @@ Route::middleware(["auth"])->group(function() {
     Route::post('/editProductPost', [ProductController::class, "editProductPost"])->name("editProductPost");
     Route::post('/createProductPost', [ProductController::class, "createProductPost"])->name("createProductPost");
     Route::post('/deleteProduct', [ProductController::class, "deleteProduct"])->name("deleteProduct");
-    Route::post('/sendProduct', [ProductController::class, "sendProduct"])->name("sendProduct");
+    Route::post('/sendProduct', [UserController::class, "sendProduct"])->name("sendProduct");
+    Route::post('/returnProduct', [UserController::class, "returnProduct"])->name("returnProduct");
+    Route::post('/relistProduct', [UserController::class, "relistProduct"])->name("relistProduct");
 
     Route::get('/payment/createForm', [PaymentController::class, 'createForm'])->name('payment.createForm');
     Route::post('/payment/create', [PaymentController::class, 'create'])->name('payment.create');
     Route::post('/payment/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
 
-    Route::get('/profile/{id}', [ProductController::class, "profile"])->name("profile");
-    Route::post('/selectPickUpPoint', [ProductController::class, "selectPickUpPoint"])->name("selectPickUpPoint");
+    Route::get('/profile/{id}', [UserController::class, "profile"])->name("profile");
+    Route::post('/selectPickUpPoint', [UserController::class, "selectPickUpPoint"])->name("selectPickUpPoint");
     Route::post('/logout', [AuthController::class, "logout"])->name("logout");
 });
 

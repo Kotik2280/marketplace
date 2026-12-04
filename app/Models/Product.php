@@ -9,7 +9,9 @@ use Bavix\Wallet\Interfaces\ProductInterface;
 use Bavix\Wallet\Interfaces\Customer;
 use Bavix\Wallet\Traits\HasWallet;
 
-class Product extends Model
+use Illuminate\Database\Eloquent\Casts\Attribute;
+
+class Product extends Model implements ProductInterface
 {
     use HasWallet;
 
@@ -25,6 +27,17 @@ class Product extends Model
 
     function order() {
         return $this->hasOne(Order::class, "product_id");
+    }
+
+    protected function formattedPrice(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => number_format($this->price / 100, 2, '.', ' ')
+            
+            // set: fn (string|int|float|null $value) => $value !== null 
+            //     ? (int) round((float) str_replace(',', '.', (string) $value) * 100) 
+            //     : null,
+        );
     }
 
     public function getAmountProduct(Customer $customer): int|string

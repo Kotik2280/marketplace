@@ -6,6 +6,16 @@
     <title>Document</title>
 </head>
 <body>
+    @if ($errors->any())
+        <div>
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <h3>Товар: {{ $product->name }}</h3>
 
     <img src="{{ Storage::url($product->image_path) }}" alt="Нет изображения." width=200>
@@ -15,7 +25,7 @@
     </p>
     
     <p>
-        Цена: {{ $product->price }}
+        Цена: {{ $product->formattedPrice }}
     </p>
 
     <p>
@@ -66,6 +76,32 @@
                     </form>
                 </p>
             @endCan
+        @endif
+
+        @if ($product->order->status === "rejected")
+            @can("return", $product)
+                <p>
+                    <form action="{{ route('returnProduct') }}" method="post">
+                        @csrf
+                        <input type="hidden" name="id" value="{{ $product->id }}">
+
+                        <input type="submit" value="Вызвать доставщика">
+                    </form>
+                </p>
+            @endCan
+        @endif
+
+        @if ($product->order->status === "delivered to seller")
+            @can("relist", $product)
+                <p>
+                    <form action="{{ route('relistProduct') }}" method="post">
+                        @csrf
+                        <input type="hidden" name="id" value="{{ $product->id }}">
+
+                        <input type="submit" value="Выставить на продажу">
+                    </form>
+                </p>
+            @endcan
         @endif
     @endif
 
