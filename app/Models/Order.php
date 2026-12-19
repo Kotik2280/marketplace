@@ -25,4 +25,8 @@ class Order extends Model
     function assistant() {
         return $this->belongsTo(Assistant::class, "pick_up_point_id", "pick_up_point_id");
     }
+
+    function rate() {
+        return $this->hasOne(Rate::class, "order_id");
+    }
 }

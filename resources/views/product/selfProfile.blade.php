@@ -47,6 +47,24 @@
             Название: {{ $order->product->name }} <br>
             Продавец: <a href="{{ route('profile', ['id' => $order->seller->id]) }}">{{ $order->seller->name }}</a> <br>
             <a href="{{ route('showProduct', ['id' => $order->product->id]) }}">Открыть</a>
+
+            @if ($order->status === "issued")
+                @if ($order->rate)
+                    <p>
+                        Ваша оценка: ({{ $order->rate->rate }} / 5)
+                    </p>
+                    <p>
+                        {{ $order->rate->title }}
+                    </p>
+                    <p>
+                        {{ $order->rate->description }}
+                    </p>
+                @else
+                    <p>
+                        <a href="{{ route('rate', ['order_id' => $order->id, 'receiver_id' => $order->seller->id]) }}">Оставить отзыв</a>
+                    </p>
+                @endif
+            @endif
             <hr>
         @endforeach
     @else

@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\PickUpPoint;
 use App\Models\User;
+use App\Models\Rate;
+use App\Models\Order;
 
 use Illuminate\Support\Facades\Auth;
 
@@ -128,5 +130,61 @@ class UserController extends Controller
         
 
         return $this->renderView("profile", ["user" => $user]);
+    }
+
+    function rate(Request $request) {
+        $order_id = $request->input("order_id");
+
+        $user = Auth::user();
+
+        $receiver_id = $request->input("receiver_id");
+
+        return $this->renderView("createRate", ["order_id" => $order_id, "user_id" => $user->id, "receiver_id" => $receiver_id]);
+    }
+
+    function ratePost(Request $request) {
+        $validated = $request->validate([
+            "order_id" => "required",
+            "title" => "required|string|max:255",
+            "description" => "string|max:1000",
+            "rate" => "required|integer|min:1|max:5",
+        ], [
+            "order_id.required" => "ID заказа обязателен",
+            "title.required" => "Заголовок обязателен",
+            "title.string" => "Заголовок должен быть строкой",
+            "title.max" => "Заголовок не должен превышать 255 символов",
+            "description.string" => "Описание должно быть строкой",
+            "description.max" => "Описание не должно превышать 1000 символов",
+            "rate.required" => "Рейтинг обязателен",
+            "rate.integer" => "Рейтинг должен быть числом",
+            "rate.min" => "Рейтинг должен быть не меньше 1",
+            "rate.max" => "Рейтинг должен быть не больше 5",
+        ]);
+
+        $order_id = $request->input("order_id");
+        $receiver_id = $request->input("receiver_id");
+
+        $order = Order::find($order_id);
+
+        if ($order->rate) {
+            return redirect()->route("main")->withErrors(["Вы уже оставили отзыв для этого заказа"]);
+        }
+
+        $title = $request->input("title");
+        $description = $request->input("description");
+        $rate = $request->input("rate");
+
+        $user = Auth::user();
+
+        Rate::create([
+            "title" => $title,
+            "description" => $description,
+            "rate" => $rate,
+            "user_id" => $user->id,
+            "order_id" => $order_id,
+            "receiver_id" => $receiver_id
+        ]);
+
+        return redirect()->route("main");
     }
 }

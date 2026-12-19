@@ -68,6 +68,9 @@ Route::middleware(["auth"])->group(function() {
     Route::post('/payment/create', [PaymentController::class, 'create'])->name('payment.create');
     Route::post('/payment/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
 
+    Route::get('/rate', [UserController::class, "rate"])->name("rate");
+    Route::post('/ratePost', [UserController::class, "ratePost"])->name("ratePost");
+
     Route::get('/profile/{id}', [UserController::class, "profile"])->name("profile");
     Route::post('/selectPickUpPoint', [UserController::class, "selectPickUpPoint"])->name("selectPickUpPoint");
     Route::post('/logout', [AuthController::class, "logout"])->name("logout");

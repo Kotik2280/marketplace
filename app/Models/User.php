@@ -34,4 +34,12 @@ class User extends Authenticatable implements Wallet, WalletFloat, Customer
     function pickUpPoint() {
         return $this->belongsTo(PickUpPoint::class, "pick_up_point_id");
     }
+
+    function rates() {
+        return $this->hasMany(Rate::class, "user_id");
+    }
+
+    function receivedRates() {
+        return $this->hasMany(Rate::class, "receiver_id");
+    }
 }
