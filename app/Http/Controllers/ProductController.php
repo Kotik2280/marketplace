@@ -32,18 +32,35 @@ class ProductController extends Controller
     }
 
     function createProductPost(Request $request) {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:1000',
+            'price' => 'required|numeric|min:0.01',
+            'sending_address' => 'required|string',
+            'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:20480',
+        ], [
+            'name.required' => 'Название обязательно для заполнения',
+            'name.string' => 'Название должно быть строкой',
+            'name.max' => 'Название не должно превышать 255 символов',
+            'description.required' => 'Описание обязательно для заполнения',
+            'description.string' => 'Описание должно быть строкой',
+            'description.max' => 'Описание не должно превышать 1000 символов',
+            'price.required' => 'Цена обязательна для заполнения',
+            'price.numeric' => 'Цена должна быть числом',
+            'price.min' => 'Цена должна быть положительной',
+            'sending_address.required' => 'Адрес отправки обязателен для заполнения',
+            'sending_address.string' => 'Адрес отправки должен быть строкой',
+            'image.required' => 'Изображение обязательно для заполнения',
+            'image.image' => 'Загруженный файл должен быть изображением',
+            'image.mimes' => 'Изображение должно быть в формате: jpg, jpeg, png, webp',
+            'image.max' => 'Размер изображения не должен превышать 20480 килобайт',
+        ]);
+
         $name = $request->input("name");
         $description = $request->input("description");
         $price = $request->input("price");
         $user_id = Auth::user()->id;
-        $sending_address = $request->input("sending_address");
-
-        $request->validate([
-            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:20480'],
-            'price' => ['required', 'numeric']
-        ]);
-
-        
+        $sending_address = $request->input("sending_address");        
 
         $path = $request->file("image")->store("products", "public");
 
@@ -61,7 +78,16 @@ class ProductController extends Controller
 
     function showProduct($id) {
         $product = Product::find($id);
+
+        if (!$product) {
+            return redirect()->route("main")->withErrors("Этого товара не существует");
+        }
+
         $seller = $product->user;
+
+        if (!$product) {
+            return redirect()->route("main")->withErrors("Этого продавца не существует");
+        }
 
         return $this->renderView("showProduct", ["product" => $product, "seller" => $seller]);
     }
@@ -73,7 +99,9 @@ class ProductController extends Controller
             return redirect()->route("main")->withErrors("Этого товара не существует");
         }
 
-        if (Auth::user()->cannot("update", $product)) {
+        $user = Auth::user();
+
+        if ($user->cannot("update", $product)) {
             return redirect()->route("main")->withErrors("Вы не можете изменить этот товар");
         }
 
@@ -81,6 +109,30 @@ class ProductController extends Controller
     }
 
     function editProductPost(Request $request) {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'description' => 'required|string|max:1000',
+            'price' => 'required|numeric|min:0.01',
+            'sending_address' => 'required|string',
+            'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:20480',
+        ], [
+            'name.required' => 'Название обязательно для заполнения',
+            'name.string' => 'Название должно быть строкой',
+            'name.max' => 'Название не должно превышать 255 символов',
+            'description.required' => 'Описание обязательно для заполнения',
+            'description.string' => 'Описание должно быть строкой',
+            'description.max' => 'Описание не должно превышать 1000 символов',
+            'price.required' => 'Цена обязательна для заполнения',
+            'price.numeric' => 'Цена должна быть числом',
+            'price.min' => 'Цена должна быть положительной',
+            'sending_address.required' => 'Адрес отправки обязателен для заполнения',
+            'sending_address.string' => 'Адрес отправки должен быть строкой',
+            'image.required' => 'Изображение обязательно для заполнения',
+            'image.image' => 'Загруженный файл должен быть изображением',
+            'image.mimes' => 'Изображение должно быть в формате: jpg, jpeg, png, webp',
+            'image.max' => 'Размер изображения не должен превышать 20480 килобайт',
+        ]);
+
         $id = $request->input("id");
         $product = Product::find($id);
 
@@ -88,7 +140,9 @@ class ProductController extends Controller
             return redirect()->route("main")->withErrors("Этого товара не существует");
         }
 
-        if (Auth::user()->cannot("update", $product)) {
+        $user = Auth::user();
+
+        if ($user->cannot("update", $product)) {
             return redirect()->route("main")->withErrors("Вы не можете изменить этот товар");
         }
 
@@ -169,7 +223,7 @@ class ProductController extends Controller
         }
 
         if ($pickUpPoint === null) {
-            return redirect()->route("main")->withErrors("Пункт выдачи не найден.");
+            return redirect()->route("main")->withErrors("Пункт выдачи не найден. Пожалуйста, укажите его в профиле.");
         }
 
         if ($buyer->cannot("buy", $product)) {
@@ -183,7 +237,7 @@ class ProductController extends Controller
         $transfer = $buyer->safePay($product);
 
         if ($transfer === null) {
-            return back()->withErrors(["Недостаточно средств. Пополните счёт"]);
+            return redirect()->route("main")->withErrors(["Недостаточно средств. Пополните счёт"]);
         }
 
         $status = "preparing";
@@ -195,6 +249,10 @@ class ProductController extends Controller
             "pick_up_point_id" => $pickUpPoint?->id,
             "status" => $status
         ]);
+
+        if (!$order) {
+            return redirect()->route("main")->withErrors("Ошибка при оформлении заказа.");
+        }
 
         return redirect()->route("main");
     }

@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Редактирование пункта выдачи заказов')
+
+@section('content')
+
     <form action="{{ route('editPickUpPointPost') }}" method="post">
         <h3>Редактирование пункта выдачи заказов</h3>
 
@@ -23,5 +21,5 @@
     </form>
 
     <a href="{{ route('adminPanel') }}">Назад</a>
-</body>
-</html>
+
+@endsection

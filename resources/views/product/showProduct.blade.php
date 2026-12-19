@@ -1,20 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    @if ($errors->any())
-        <div>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+@extends('layouts.app')
+
+@section('title', 'Товар')
+
+@section('content')
 
     <h3>Товар: {{ $product->name }}</h3>
 
@@ -108,5 +96,5 @@
     <p>
         <a href="{{ route('main') }}">На главную</a>
     </p>
-</body>
-</html>
+
+@endsection

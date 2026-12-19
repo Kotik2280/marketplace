@@ -26,6 +26,18 @@ class AuthController extends Controller
     }
 
     function registerPost(Request $request) {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'password' => 'required|string|min:6',
+        ], [
+            'name.required' => 'Имя обязательно для заполнения',
+            'name.string' => 'Имя должно быть строкой',
+            'name.max' => 'Имя не должно превышать 255 символов',
+            'password.required' => 'Пароль обязателен для заполнения',
+            'password.string' => 'Пароль должен быть строкой',
+            'password.min' => 'Пароль должен содержать не менее 6 символов',
+        ]);    
+
         $name = $request->input("name");
         $password = $request->input("password");
 
@@ -76,30 +88,29 @@ class AuthController extends Controller
 
         switch ($role) {
             case "none":
-                return redirect()->route("personalLogin");
+                return redirect()->route("personalLogin")->withErrors("Необходимо выбрать роль");
             
             case "admin":
                 if (Auth::guard("admin")->attempt($credentials)) {
                     return redirect()->route("adminPanel");
                 }
-            return redirect()->route("personalLogin");
+                return redirect()->route("personalLogin")->withErrors("Неверное имя или пароль");
 
             case "assistant":
                 if (Auth::guard("assistant")->attempt($credentials)) {
                     return redirect()->route("assistantPanel");
                 }
-                return redirect()->route("personalLogin");
+                return redirect()->route("personalLogin")->withErrors("Неверное имя или пароль");
 
             case "delivier":
                 if (Auth::guard("delivier")->attempt($credentials)) {
                     return redirect()->route("delivierPanel");
                 }
-                return redirect()->route("personalLogin");
+                return redirect()->route("personalLogin")->withErrors("Неверное имя или пароль");
                 
             default:
-                return redirect()->route("personalLogin");
+                return redirect()->route("personalLogin")->withErrors("Выбрана некорректная роль");
         }
-        return back()->withErrors(["Неверное имя или пароль"]);
     }
 
     function logout() {

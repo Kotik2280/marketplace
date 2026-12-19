@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Пополнение баланса')
+
+@section('content')
+
     <form action="{{ route('payment.create') }}" method="post">
         @csrf
         <h3>Пополнение баланса</h3>
@@ -16,8 +14,6 @@
         <input type="submit" value="Пополнить">
     </form>
 
-    
-
     <a href="{{ route('profile', ['id' => $id]) }}">Назад</a>
-</body>
-</html>
+    
+@endsection

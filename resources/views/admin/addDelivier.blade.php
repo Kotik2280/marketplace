@@ -1,11 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+@extends('layouts.app')
+
+@section('title', 'Добавление доставщика')
+
+@section('content')
+
     <form action="{{ route('addDelivierPost') }}" method="post">
         <h3>Добавление доставщика</h3>
 
@@ -16,12 +14,14 @@
 
         <p>
             Пароль: <br>
-            <input name="password" type="text">
+            <input name="password" type="password">
         </p>
 
         <p>
             <input type="submit" value="Добавить">
         </p>
     </form>
-</body>
-</html>
+
+    <a href="{{ route('adminPanel') }}">Назад</a>
+
+@endsection

@@ -59,6 +59,10 @@ class UserController extends Controller
 
         $product = Product::find($id);
 
+        if (!$id) {
+            return redirect()->route("main")->withErrors(["ID продукта не указан"]);
+        }
+
         if (!$product)
             return redirect()->route("main")->withErrors(["Продукта не существует"]);
 
@@ -79,14 +83,17 @@ class UserController extends Controller
 
         $user = Auth::user();
 
-        if ($user->cannot("relist", $product)) {
-            return redirect()->route("main")->withErrors(["Вы не можете выставить на продажу этот товар"]);
+        if (!$id) {
+            return redirect()->route("main")->withErrors(["ID продукта не указан"]);
         }
-
         if (!$product)
             return redirect()->route("main")->withErrors(["Продукта не существует"]);
         if (!$product->order)
             return redirect()->route("main")->withErrors(["Продукт уже доступен для покупки"]);
+
+        if ($user->cannot("relist", $product)) {
+            return redirect()->route("main")->withErrors(["Вы не можете выставить на продажу этот товар"]);
+        }
 
         $buyer = $product->order->buyer;
 

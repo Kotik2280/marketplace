@@ -26,6 +26,10 @@ class AssistantController extends Controller
         $order = Order::find($id);
 
         $assistant = $request->user("assistant");
+
+        if (!$order) {
+            return redirect()->route("assistantPanel", ["assistant" => $assistant])->withErrors(["Заказ не найден"]);
+        }
         
         if ($assistant->cannot("accept", $order)) {
             return redirect()->route("assistantPanel", ["assistant" => $assistant])->withErrors(["Не удалось принять товар"]);
@@ -45,6 +49,10 @@ class AssistantController extends Controller
 
         $assistant = $request->user("assistant");
 
+        if (!$order) {
+            return redirect()->route("assistantPanel", ["assistant" => $assistant])->withErrors(["Заказ не найден"]);
+        }
+
         if ($assistant->cannot("deny", $order)) {
             return redirect()->route("assistantPanel", ["assistant" => $assistant])->withErrors(["Не удалось отклонить товар"]);
         }
@@ -63,6 +71,10 @@ class AssistantController extends Controller
 
         $assistant = $request->user("assistant");
 
+        if (!$order) {
+            return redirect()->route("assistantPanel", ["assistant" => $assistant])->withErrors(["Заказ не найден"]);
+        }
+
         if ($assistant->cannot("returnDoing", $order)) {
             return redirect()->route("assistantPanel", ["assistant" => $assistant])->withErrors(["Не удалось отменить действие с товаром"]);
         }
@@ -80,6 +92,10 @@ class AssistantController extends Controller
         $order = Order::find($id);
 
         $assistant = $request->user("assistant");
+
+        if (!$order) {
+            return redirect()->route("assistantPanel", ["assistant" => $assistant])->withErrors(["Заказ не найден"]);
+        }
 
         if ($assistant->cannot("issue", $order)) {
             return redirect()->route("assistantPanel", ["assistant" => $assistant])->withErrors(["Не удалось выдать товар"]);

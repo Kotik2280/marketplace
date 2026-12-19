@@ -36,6 +36,18 @@ class AdminController extends Controller
     }
 
     public function addDelivierPost(Request $request) {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'password' => 'required|string|min:6',
+        ], [
+            'name.required' => 'Имя обязательно для заполнения',
+            'name.string' => 'Имя должно быть строкой',
+            'name.max' => 'Имя не должно превышать 255 символов',
+            'password.required' => 'Пароль обязателен для заполнения',
+            'password.string' => 'Пароль должен быть строкой',
+            'password.min' => 'Пароль должен содержать не менее 6 символов',
+        ]);
+    
         $name = $request->input("name");
         $password = $request->input("password");
 
@@ -78,6 +90,18 @@ class AdminController extends Controller
     }
 
     public function addAssistantPost(Request $request) {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'password' => 'required|string|min:6',
+        ], [
+            'name.required' => 'Имя обязательно для заполнения',
+            'name.string' => 'Имя должно быть строкой',
+            'name.max' => 'Имя не должно превышать 255 символов',
+            'password.required' => 'Пароль обязателен для заполнения',
+            'password.string' => 'Пароль должен быть строкой',
+            'password.min' => 'Пароль должен содержать не менее 6 символов',
+        ]);
+
         $pickUpPointId = $request->input("pickUpPointId");
 
         if (!PickUpPoint::find($pickUpPointId)) {
@@ -120,6 +144,13 @@ class AdminController extends Controller
     }
 
     public function addPickUpPointPost(Request $request) {
+        $validated = $request->validate([
+            'address' => 'required|string'
+        ], [
+            'address.required' => 'Адресс обязателен для заполнения',
+            'address.string' => 'Адресс должен быть строкой'
+        ]);    
+
         $address = $request->input("address");
 
         PickUpPoint::create([
@@ -138,6 +169,13 @@ class AdminController extends Controller
     }
 
     public function editPickUpPointPost(Request $request) {
+        $validated = $request->validate([
+            'address' => 'required|string'
+        ], [
+            'address.required' => 'Адресс обязателен для заполнения',
+            'address.string' => 'Адресс должен быть строкой'
+        ]);
+
         $id = $request->input("id");
 
         $pickUpPoint = PickUpPoint::find($id);
@@ -147,6 +185,13 @@ class AdminController extends Controller
         }
 
         $address = $request->input("address");
+
+        $validated = $request->validate([
+            'address' => 'required|string'
+        ], [
+            'address.required' => 'Адресс обязателен для заполнения',
+            'address.string' => 'Адресс должен быть строкой'
+        ]);
 
         $pickUpPoint->update([
             "address" => $address
