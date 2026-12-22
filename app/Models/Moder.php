@@ -10,6 +10,6 @@ class Moder extends Authenticatable
     protected $fillable = ["name", "password"];
 
     public function reports() {
-        return $this->hasMany(Order::class);
+        return $this->hasMany(Order::class, "moder_id");
     }
 }

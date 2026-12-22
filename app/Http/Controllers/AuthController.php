@@ -10,6 +10,8 @@ use App\Models\Moder;
 use App\Models\Report;
 use Illuminate\Support\Facades\Hash;
 
+use Illuminate\Support\Facades\DB;
+
 
 class AuthController extends Controller
 {
@@ -78,7 +80,7 @@ class AuthController extends Controller
 
             if ($hasAcceptedReports) {
                 Auth::logout();
-                
+
                 return redirect()->route("login")->withErrors(["Ваш аккаунт заблокирован по решению модератора."]);
             }
 
@@ -131,8 +133,15 @@ class AuthController extends Controller
         }
     }
 
-    function logout() {
+    function logout(Request $request) {
         Auth::logout();
+
+        DB::table('sessions')
+            ->where('id', $request->session()->getId())
+            ->update(['guard' => null]);
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()->route("guest");
     }
