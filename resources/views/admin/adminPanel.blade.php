@@ -13,10 +13,10 @@
     </p>
 
     <a href="{{ route('addPickUpPoint') }}">Добавить пункт выдачи заказов</a> <br>
-    <a href="{{ route('addDelivier') }}">Добавить Доставщика</a> <br>
-    <a href="{{ route('addModer') }}">Добавить Модератора</a>
 
     <h4>Доставщики</h4>
+
+    <a href="{{ route('addDelivier') }}">Добавить Доставщика</a> <br>
 
     @foreach($deliviers as $delivier)
         <hr>
@@ -31,6 +31,8 @@
     @endforeach
 
     <h4>Модераторы</h4>
+
+    <a href="{{ route('addModer') }}">Добавить Модератора</a>
 
     @foreach($moders as $moder)
         <hr>

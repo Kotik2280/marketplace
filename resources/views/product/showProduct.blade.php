@@ -4,6 +4,12 @@
 
 @section('content')
 
+    @if ($product->user->isBanned)
+        <p>
+            <i>Товар недоступен</i>
+        </p>
+    @else
+
     <h3>Товар: {{ $product->name }}</h3>
 
     <img src="{{ Storage::url($product->image_path) }}" alt="Нет изображения." width=200>
@@ -91,6 +97,8 @@
                 </p>
             @endcan
         @endif
+    @endif
+
     @endif
 
     <p>

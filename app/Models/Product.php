@@ -33,10 +33,6 @@ class Product extends Model implements ProductInterface
     {
         return Attribute::make(
             get: fn () => number_format($this->price / 100, 2, '.', ' ')
-            
-            // set: fn (string|int|float|null $value) => $value !== null 
-            //     ? (int) round((float) str_replace(',', '.', (string) $value) * 100) 
-            //     : null,
         );
     }
 

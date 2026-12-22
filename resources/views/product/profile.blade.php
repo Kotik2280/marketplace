@@ -4,14 +4,20 @@
 
 @section('content')
 
+    <p>
+        <a href="{{ route('main') }}">Назад</a>
+    </p>
+
+    @if ($user->isBanned)
+        <p>
+            <i>Страница пользователя недоступна</i>
+        </p>
+    @else
+
     <h3>Пользователь: {{ $user->name }}</h3>
 
     <p>
         <a href="{{ route('createReport', ['to_id' => $user->id]) }}">Пожаловаться</a>
-    </p>
-
-    <p>
-        <a href="{{ route('main') }}">Назад</a>
     </p>
     
     <h4>Отзывы</h4>
@@ -55,7 +61,7 @@
 
                     Название: {{ $product->name }} <br>
                     Описание: {{ $product->description }} <br>
-                    Цена: {{ $product->price }} <br>
+                    Цена: {{ $product->formattedPrice }} <br>
 
                     <a href="{{ route('showProduct', ['id' => $product->id]) }}">Открыть</a>
                 </div>
@@ -66,6 +72,7 @@
         <p>
             Товары ещё не добавлены
         </p>
+    @endif
     @endif
 
 @endsection
