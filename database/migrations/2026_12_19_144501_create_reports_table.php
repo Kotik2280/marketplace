@@ -17,6 +17,9 @@ return new class extends Migration
             $table->string("description");
             $table->string("type");
             $table->string("status")->default("waiting");
+            $table->foreignId("moder_id")->nullable()->constrained("moders");
+            $table->foreignId("from_id")->constrained("users");
+            $table->foreignId("to_id")->constrained("users");
             $table->timestamps();
         });
     }

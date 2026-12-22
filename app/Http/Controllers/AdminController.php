@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Gate;
 use App\Models\PickUpPoint;
 use App\Models\Assistant;
 use App\Models\Delivier;
+use App\Models\Moder;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -28,7 +29,55 @@ class AdminController extends Controller
 
         $deliviers = Delivier::all();
 
-        return $this->renderView("adminPanel", ["pickUpPoints" => $pickUpPoints, "deliviers" => $deliviers, "userName" => $userName]);
+        $moders = Moder::all();
+
+        return $this->renderView("adminPanel", ["pickUpPoints" => $pickUpPoints, "deliviers" => $deliviers, "userName" => $userName, "moders" => $moders]);
+    }
+    public function addModer() {
+        return $this->renderView("addModer");
+    }
+    public function addModerPost(Request $request) {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'password' => 'required|string|min:6',
+        ], [
+            'name.required' => 'Имя обязательно для заполнения',
+            'name.string' => 'Имя должно быть строкой',
+            'name.max' => 'Имя не должно превышать 255 символов',
+            'password.required' => 'Пароль обязателен для заполнения',
+            'password.string' => 'Пароль должен быть строкой',
+            'password.min' => 'Пароль должен содержать не менее 6 символов',
+        ]);
+
+        $name = $request->input("name");
+        $password = $request->input("password");
+
+        $moder = Moder::where(["name" => $name])->exists();
+
+        if ($moder) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Модератор с таким именем уже существует"]);
+        }
+
+        Moder::create([
+            "name" => $name, 
+            "password" => Hash::make($password)
+        ]);
+
+        return redirect()->route("adminPanel");
+    }
+
+    public function deleteModerPost(Request $request) {
+        $id = $request->input("id");
+
+        $moder = Moder::find($id);
+
+        if (!$moder) {
+            return $this->redirect()->route("adminPanel")->withErrors(["Модератор не найден"]);
+        }
+
+        $moder->delete();
+
+        return redirect()->route("adminPanel");
     }
 
     public function addDelivier() {

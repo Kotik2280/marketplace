@@ -42,8 +42,12 @@
 
                     <a href="{{ route('showProduct', ['id' => $product->id]) }}">Открыть</a>
                 </div>
+
+                <p>
+                    <a href="{{ route('createReport', ['to_id' => $product->user->id]) }}">Пожаловаться</a>
+                </p>
                 <hr>
-            @endunless
+            @endunless            
         @endforeach
     @else
         <p>

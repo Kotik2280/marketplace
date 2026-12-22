@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             AdminsSeeder::class,
             PickUpPointsSeeder::class,
             AssistantsSeeder::class,
+            ModersSeeder::class,
             DeliviersSeeder::class
         ]);
     }

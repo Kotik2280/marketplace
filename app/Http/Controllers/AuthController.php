@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use App\Models\Delivier;
+use App\Models\Moder;
+use App\Models\Report;
 use Illuminate\Support\Facades\Hash;
 
 
@@ -70,6 +72,16 @@ class AuthController extends Controller
         $credentials = ["name" => $name, "password" => $password];
 
         if (Auth::attempt($credentials)) {
+            $user = User::where("name", $name)->first();
+
+            $hasAcceptedReports = Report::where(['to_id' => $user->id, 'status' => 'accepted'])->exists();
+
+            if ($hasAcceptedReports) {
+                Auth::logout();
+                
+                return redirect()->route("login")->withErrors(["Ваш аккаунт заблокирован по решению модератора."]);
+            }
+
             return redirect()->route("main");
         }
 
@@ -105,6 +117,12 @@ class AuthController extends Controller
             case "delivier":
                 if (Auth::guard("delivier")->attempt($credentials)) {
                     return redirect()->route("delivierPanel");
+                }
+                return redirect()->route("personalLogin")->withErrors("Неверное имя или пароль");
+
+            case "moder":
+                if (Auth::guard("moder")->attempt($credentials)) {
+                    return redirect()->route("moderPanel");
                 }
                 return redirect()->route("personalLogin")->withErrors("Неверное имя или пароль");
                 

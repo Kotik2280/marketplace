@@ -8,6 +8,7 @@ use App\Http\Controllers\AssistantController;
 use App\Http\Controllers\DelivierController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ModerController;
 
 Route::middleware(["auth:admin"])->group(function() {
     Route::get('/adminPanel', [AdminController::class, "adminPanel"])->name("adminPanel");
@@ -20,12 +21,27 @@ Route::middleware(["auth:admin"])->group(function() {
     Route::post('/addDelivierPost', [AdminController::class, "addDelivierPost"])->name("addDelivierPost");
     Route::post('/deleteDelivierPost', [AdminController::class, "deleteDelivierPost"])->name("deleteDelivierPost");
 
+    Route::get('/addModer', [AdminController::class, "addModer"])->name("addModer");
+    Route::post('/addModerPost', [AdminController::class, "addModerPost"])->name("addModerPost");
+    Route::post('/deleteModerPost', [AdminController::class, "deleteModerPost"])->name("deleteModerPost");
+
     Route::get('/addPickUpPoint', [AdminController::class, "addPickUpPoint"])->name("addPickUpPoint");
     Route::get('/editPickUpPoint', [AdminController::class, "editPickUpPoint"])->name("editPickUpPoint");
 
     Route::post('/addPickUpPointPost', [AdminController::class, "addPickUpPointPost"])->name("addPickUpPointPost");
     Route::post('/editPickUpPointPost', [AdminController::class, "editPickUpPointPost"])->name("editPickUpPointPost");
     Route::post('/deletePickUpPointPost', [AdminController::class, "deletePickUpPointPost"])->name("deletePickUpPointPost");
+});
+
+Route::middleware(["auth:moder", "save.guard"])->group(function() {
+    Route::get('/moderPanel', [ModerController::class, "moderPanel"])->name("moderPanel");
+    Route::get('/checkProfile', [ModerController::class, "checkProfile"])->name("checkProfile");
+
+    Route::post('/reportAccept', [ModerController::class, "reportAccept"])->name("reportAccept");
+    Route::post('/reportDeny', [ModerController::class, "reportDeny"])->name("reportDeny");
+    
+
+    Route::post('/rejectDecision', [ModerController::class, "rejectDecision"])->name("rejectDecision");
 });
 
 Route::middleware(["auth:delivier"])->group(function() {
@@ -49,7 +65,7 @@ Route::middleware(["auth:assistant"])->group(function() {
     Route::post('/issueOrder', [AssistantController::class, "issueOrder"])->name("issueOrder");
 });
 
-Route::middleware(["auth"])->group(function() {
+Route::middleware(["auth", "save.guard"])->group(function() {
     Route::post('/buyPost', [ProductController::class, "buyPost"])->name("buyPost");
 
     Route::get('/general', [ProductController::class, "index"])->name("main");
@@ -67,6 +83,9 @@ Route::middleware(["auth"])->group(function() {
     Route::get('/payment/createForm', [PaymentController::class, 'createForm'])->name('payment.createForm');
     Route::post('/payment/create', [PaymentController::class, 'create'])->name('payment.create');
     Route::post('/payment/webhook', [PaymentController::class, 'webhook'])->name('payment.webhook');
+
+    Route::get('/createReport', [UserController::class, "createReport"])->name("createReport");
+    Route::post('/createReportPost', [UserController::class, "createReportPost"])->name("createReportPost");
 
     Route::get('/rate', [UserController::class, "rate"])->name("rate");
     Route::post('/ratePost', [UserController::class, "ratePost"])->name("ratePost");

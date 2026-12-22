@@ -9,6 +9,7 @@ use App\Models\PickUpPoint;
 use App\Models\User;
 use App\Models\Rate;
 use App\Models\Order;
+use App\Models\Report;
 
 use Illuminate\Support\Facades\Auth;
 
@@ -183,6 +184,43 @@ class UserController extends Controller
             "user_id" => $user->id,
             "order_id" => $order_id,
             "receiver_id" => $receiver_id
+        ]);
+
+        return redirect()->route("main");
+    }
+
+    function createReport(Request $request) {
+        $to_id = $request->input("to_id");
+
+        return $this->renderView("createReport", ["to_id" => $to_id]);
+    }
+
+    function createReportPost(Request $request) {
+        $validated = $request->validate([
+            "title" => "required|string|max:255",
+            "description" => "string|max:1000",
+            "type" => "required|max:255",
+            "to_id" => "required|exists:users,id",
+        ], [
+            "title.required" => "Заголовок обязателен",
+            "title.string" => "Заголовок должен быть строкой",
+            "title.max" => "Заголовок не должен превышать 255 символов",
+            "description.string" => "Описание должно быть строкой",
+            "description.max" => "Описание не должно превышать 1000 символов",
+            "type.required" => "Тип жалобы обязателен",
+            "type.max" => "Тип жалобы не должен превышать 255 символов",
+            "to_id.required" => "ID пользователя обязателен",
+            "to_id.exists" => "Пользователь с таким ID не существует",
+        ]);
+
+        $user = Auth::user();
+
+        Report::create([
+            "title" => $request->input("title"),
+            "description" => $request->input("description"),
+            "type" => $request->input("type"),
+            "from_id" => $user->id,
+            "to_id" => $request->input("to_id")
         ]);
 
         return redirect()->route("main");

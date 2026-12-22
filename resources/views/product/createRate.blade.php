@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Пополнение баланса')
+@section('title', 'Отзыв')
 
 @section('content')
 

@@ -17,6 +17,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // $middleware->redirectUsersTo("/general");
     })
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->alias([
+            'save.guard' => \App\Http\Middleware\SaveSessionGuard::class,
+        ]);
+    })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),

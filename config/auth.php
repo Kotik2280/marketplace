@@ -53,6 +53,11 @@ return [
             'provider' => 'deliviers',
         ],
 
+        'moder' => [
+            'driver' => 'session',
+            'provider' => 'moders',
+        ],
+
         'admin' => [
             'driver' => 'session',
             'provider' => 'admins',
@@ -90,6 +95,11 @@ return [
         'deliviers' => [
             'driver' => 'eloquent',
             'model' => App\Models\Delivier::class,
+        ],
+
+        'moders' => [
+            'driver' => 'eloquent',
+            'model' => App\Models\Moder::class,
         ],
 
         'admins' => [

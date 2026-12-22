@@ -7,6 +7,10 @@
     <h3>Пользователь: {{ $user->name }}</h3>
 
     <p>
+        <a href="{{ route('createReport', ['to_id' => $user->id]) }}">Пожаловаться</a>
+    </p>
+
+    <p>
         <a href="{{ route('main') }}">Назад</a>
     </p>
     

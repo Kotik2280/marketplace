@@ -13,7 +13,8 @@
     </p>
 
     <a href="{{ route('addPickUpPoint') }}">Добавить пункт выдачи заказов</a> <br>
-    <a href="{{ route('addDelivier') }}">Добавить Доставщика</a>
+    <a href="{{ route('addDelivier') }}">Добавить Доставщика</a> <br>
+    <a href="{{ route('addModer') }}">Добавить Модератора</a>
 
     <h4>Доставщики</h4>
 
@@ -23,6 +24,20 @@
 
             <form action="{{ route('deleteDelivierPost') }}" method="post">
                 <input type="hidden" name="id" value="{{ $delivier->id }}">
+
+                <input type="submit" value="Удалить">
+            </form>
+        <hr>
+    @endforeach
+
+    <h4>Модераторы</h4>
+
+    @foreach($moders as $moder)
+        <hr>
+            {{ $moder->name }}
+
+            <form action="{{ route('deleteModerPost') }}" method="post">
+                <input type="hidden" name="id" value="{{ $moder->id }}">
 
                 <input type="submit" value="Удалить">
             </form>
